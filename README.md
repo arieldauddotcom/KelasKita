@@ -13,7 +13,7 @@ Zona waktu aplikasi: **Asia/Makassar (WITA)**. Semua tanggal dan jam yang ditamp
   - **Tatap muka** → wajib isi ruangan.
   - **Online** → wajib isi tautan (URL) kelas.
   - Kolom catatan opsional untuk info seperti "kelas pengganti" atau "link aktif 10 menit sebelum mulai".
-- **Data master mata kuliah**: kode, nama, dosen, SKS, warna label. Menghapus mata kuliah ikut menghapus jadwal dan tugasnya.
+- **Data master mata kuliah**: kode, nama, dosen, SKS. Menghapus mata kuliah ikut menghapus jadwal dan tugasnya.
 - **Kelola tugas**: judul, mata kuliah, deskripsi opsional, deadline. Tugas tidak punya status — aplikasi ini untuk kelas bersama, bukan daftar tugas pribadi, jadi penanda "selesai" tidak bermakna. Tugas aktif diurutkan per deadline; tugas yang deadlinenya sudah lewat dikumpulkan di section **Riwayat tugas** di bagian bawah `/tugas`.
 - **Filter daftar tugas per mata kuliah** di `/tugas`.
 

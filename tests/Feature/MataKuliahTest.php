@@ -20,7 +20,6 @@ class MataKuliahTest extends TestCase
             'nama' => 'Struktur Data',
             'dosen' => 'Dr. Andi',
             'sks' => 3,
-            'warna' => '#6366f1',
         ])->assertRedirect(route('mata-kuliah.index'));
 
         $this->assertDatabaseHas('mata_kuliah', ['kode' => 'IF201']);
@@ -33,7 +32,6 @@ class MataKuliahTest extends TestCase
         $this->post('/mata-kuliah', [
             'kode' => 'IF201',
             'nama' => 'Struktur Data',
-            'warna' => '#6366f1',
         ])->assertSessionHasErrors('kode');
     }
 
@@ -44,7 +42,6 @@ class MataKuliahTest extends TestCase
         $this->put("/mata-kuliah/{$mk->id}", [
             'kode' => $mk->kode,
             'nama' => 'Nama Baru',
-            'warna' => '#0ea5e9',
         ])->assertRedirect(route('mata-kuliah.index'));
 
         $this->assertSame('Nama Baru', $mk->fresh()->nama);

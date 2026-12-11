@@ -29,7 +29,6 @@ class MataKuliahRequest extends FormRequest
             'nama' => ['required', 'string', 'max:120'],
             'dosen' => ['nullable', 'string', 'max:120'],
             'sks' => ['nullable', 'integer', 'between:1,6'],
-            'warna' => ['required', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
         ];
     }
 
@@ -43,7 +42,6 @@ class MataKuliahRequest extends FormRequest
             'kode.unique' => 'Kode mata kuliah sudah dipakai.',
             'nama.required' => 'Nama mata kuliah wajib diisi.',
             'sks.between' => 'SKS harus antara 1 sampai 6.',
-            'warna.regex' => 'Warna harus berupa kode hex, mis. #6366f1.',
         ];
     }
 }
