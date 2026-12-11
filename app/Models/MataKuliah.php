@@ -17,6 +17,21 @@ class MataKuliah extends Model
     protected $table = 'mata_kuliah';
 
     /**
+     * Daftar dosen pengampu; satu mata kuliah bisa punya beberapa (team teaching).
+     *
+     * @return array<int, string>
+     */
+    public function daftarDosen(): array
+    {
+        return array_values($this->dosen ?? []);
+    }
+
+    public function labelDosen(): string
+    {
+        return implode(', ', $this->daftarDosen());
+    }
+
+    /**
      * @return HasMany<JadwalKuliah, $this>
      */
     public function jadwal(): HasMany
@@ -39,6 +54,7 @@ class MataKuliah extends Model
     {
         return [
             'sks' => 'integer',
+            'dosen' => 'array',
         ];
     }
 }

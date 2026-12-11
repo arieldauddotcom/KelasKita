@@ -15,6 +15,7 @@ return new class extends Migration
             $table->time('jam_mulai');
             $table->time('jam_selesai');
             $table->string('metode')->default('tatap-muka');
+            $table->string('dosen')->nullable();
             $table->string('ruangan')->nullable();
             $table->string('tautan')->nullable();
             $table->string('catatan')->nullable();

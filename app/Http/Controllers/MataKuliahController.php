@@ -73,6 +73,12 @@ class MataKuliahController extends Controller
             $data['tautan'] = null;
         }
 
+        if ($mataKuliah->daftarDosen() === []) {
+            $data['dosen'] = null;
+        } elseif (empty($data['dosen'])) {
+            $data['dosen'] = $mataKuliah->daftarDosen()[0];
+        }
+
         $mataKuliah->jadwal()->create($data);
 
         return back()->with('sukses', 'Jadwal berhasil ditambahkan.');

@@ -18,11 +18,71 @@ class MataKuliahTest extends TestCase
         $this->post('/mata-kuliah', [
             'kode' => 'IF201',
             'nama' => 'Struktur Data',
-            'dosen' => 'Dr. Andi',
+            'dosen' => ['Dr. Andi'],
             'sks' => 3,
         ])->assertRedirect(route('mata-kuliah.index'));
 
         $this->assertDatabaseHas('mata_kuliah', ['kode' => 'IF201']);
+    }
+
+    public function test_dosen_wajib_diisi_dan_bisa_lebih_dari_satu(): void
+    {
+        $this->post('/mata-kuliah', [
+            'kode' => 'IF201',
+            'nama' => 'Struktur Data',
+        ])->assertSessionHasErrors('dosen');
+
+        $this->assertDatabaseCount('mata_kuliah', 0);
+
+        $this->post('/mata-kuliah', [
+            'kode' => 'IF305',
+            'nama' => 'Basis Data Lanjut',
+            'dosen' => ['Siti Rahmawati', 'Ahmad Fauzi'],
+        ])->assertRedirect(route('mata-kuliah.index'));
+
+        $mk = MataKuliah::sole();
+
+        $this->assertSame(['Siti Rahmawati', 'Ahmad Fauzi'], $mk->daftarDosen());
+        $this->assertSame('Siti Rahmawati, Ahmad Fauzi', $mk->labelDosen());
+    }
+
+    public function test_jadwal_wajib_pilih_dosen_saat_dosen_lebih_dari_satu(): void
+    {
+        $mk = MataKuliah::factory()->create(['dosen' => ['Siti Rahmawati', 'Ahmad Fauzi']]);
+
+        $this->post("/mata-kuliah/{$mk->id}/jadwal", [
+            'tanggal' => now()->addDay()->toDateString(),
+            'jam_mulai' => '08:00',
+            'jam_selesai' => '09:40',
+            'metode' => 'tatap-muka',
+            'ruangan' => 'Lab 1',
+        ])->assertSessionHasErrors('dosen');
+
+        $this->post("/mata-kuliah/{$mk->id}/jadwal", [
+            'tanggal' => now()->addDay()->toDateString(),
+            'jam_mulai' => '08:00',
+            'jam_selesai' => '09:40',
+            'metode' => 'tatap-muka',
+            'ruangan' => 'Lab 1',
+            'dosen' => 'Ahmad Fauzi',
+        ])->assertRedirect();
+
+        $this->assertSame('Ahmad Fauzi', JadwalKuliah::sole()->dosen);
+    }
+
+    public function test_jadwal_dengan_satu_dosen_langsung_memakai_dosen_itu(): void
+    {
+        $mk = MataKuliah::factory()->create(['dosen' => ['Dr. Andi']]);
+
+        $this->post("/mata-kuliah/{$mk->id}/jadwal", [
+            'tanggal' => now()->addDay()->toDateString(),
+            'jam_mulai' => '08:00',
+            'jam_selesai' => '09:40',
+            'metode' => 'tatap-muka',
+            'ruangan' => 'Lab 1',
+        ])->assertRedirect();
+
+        $this->assertSame('Dr. Andi', JadwalKuliah::sole()->dosen);
     }
 
     public function test_kode_mata_kuliah_harus_unik(): void
@@ -32,6 +92,7 @@ class MataKuliahTest extends TestCase
         $this->post('/mata-kuliah', [
             'kode' => 'IF201',
             'nama' => 'Struktur Data',
+            'dosen' => ['Dr. Andi'],
         ])->assertSessionHasErrors('kode');
     }
 
@@ -42,6 +103,7 @@ class MataKuliahTest extends TestCase
         $this->put("/mata-kuliah/{$mk->id}", [
             'kode' => $mk->kode,
             'nama' => 'Nama Baru',
+            'dosen' => ['Dr. Andi'],
         ])->assertRedirect(route('mata-kuliah.index'));
 
         $this->assertSame('Nama Baru', $mk->fresh()->nama);

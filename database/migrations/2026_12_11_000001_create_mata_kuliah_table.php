@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('kode', 20)->unique();
             $table->string('nama');
-            $table->string('dosen')->nullable();
+            $table->text('dosen'); // daftar nama dosen (JSON), bisa lebih dari satu
             $table->unsignedTinyInteger('sks')->nullable();
             $table->string('warna', 7)->default('#6366f1');
             $table->timestamps();

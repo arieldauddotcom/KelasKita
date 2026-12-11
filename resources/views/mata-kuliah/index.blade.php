@@ -16,7 +16,7 @@
         </a>
     </div>
 
-    @if ($errors->hasAny(['tanggal', 'jam_mulai', 'jam_selesai', 'metode', 'ruangan', 'tautan', 'catatan']))
+    @if ($errors->hasAny(['tanggal', 'jam_mulai', 'jam_selesai', 'metode', 'dosen', 'ruangan', 'tautan', 'catatan']))
         <div class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
             {{ $errors->first() }}
         </div>
@@ -29,7 +29,7 @@
                     <p class="text-xs font-semibold" style="color: {{ $mk->warna }}">{{ $mk->kode }}</p>
                     <h2 class="font-medium text-slate-900">{{ $mk->nama }}</h2>
                     <p class="mt-0.5 text-xs text-slate-500">
-                        {{ $mk->dosen ?: 'Dosen belum diisi' }}
+                        {{ $mk->labelDosen() ?: 'Dosen belum diisi' }}
                         · {{ $mk->sks ? $mk->sks.' SKS' : 'SKS belum diisi' }}
                         · {{ $mk->tugas_count }} tugas
                     </p>
@@ -71,6 +71,10 @@
                             @endif
                         @elseif ($jadwal->ruangan)
                             <span class="text-xs text-slate-400">{{ $jadwal->ruangan }}</span>
+                        @endif
+
+                        @if ($jadwal->namaDosen())
+                            <span class="text-xs text-slate-500">{{ $jadwal->namaDosen() }}</span>
                         @endif
 
                         @if ($jadwal->catatan)
@@ -115,6 +119,16 @@
                             <option value="online">Online</option>
                         </select>
                     </label>
+                    @if (count($mk->daftarDosen()) > 1)
+                        <label class="flex flex-col gap-1 text-[11px] font-medium text-slate-500">
+                            Dosen
+                            <select name="dosen" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-700">
+                                @foreach ($mk->daftarDosen() as $namaDosen)
+                                    <option value="{{ $namaDosen }}">{{ $namaDosen }}</option>
+                                @endforeach
+                            </select>
+                        </label>
+                    @endif
                     <label data-metode="tatap-muka" class="flex flex-col gap-1 text-[11px] font-medium text-slate-500">
                         Ruangan
                         <input type="text" name="ruangan" maxlength="60" placeholder="Lab Komputer 1"

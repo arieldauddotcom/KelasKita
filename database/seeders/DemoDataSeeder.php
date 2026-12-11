@@ -19,7 +19,7 @@ class DemoDataSeeder extends Seeder
             [
                 'kode' => 'IF201',
                 'nama' => 'Struktur Data',
-                'dosen' => 'Dr. Andi Saputra',
+                'dosen' => ['Dr. Andi Saputra'],
                 'sks' => 3,
                 'warna' => '#6366f1',
                 'jadwal' => [
@@ -43,7 +43,7 @@ class DemoDataSeeder extends Seeder
             [
                 'kode' => 'IF305',
                 'nama' => 'Basis Data Lanjut',
-                'dosen' => 'Siti Rahmawati, M.Kom.',
+                'dosen' => ['Siti Rahmawati, M.Kom.', 'Ahmad Fauzi, M.T.'],
                 'sks' => 3,
                 'warna' => '#0ea5e9',
                 'jadwal' => [
@@ -52,6 +52,7 @@ class DemoDataSeeder extends Seeder
                         'jam_mulai' => '13:00',
                         'jam_selesai' => '14:40',
                         'metode' => MetodeKuliah::TatapMuka,
+                        'dosen' => 'Siti Rahmawati, M.Kom.',
                         'ruangan' => 'Lab Basis Data',
                     ],
                     [
@@ -59,6 +60,7 @@ class DemoDataSeeder extends Seeder
                         'jam_mulai' => '08:00',
                         'jam_selesai' => '09:40',
                         'metode' => MetodeKuliah::TatapMuka,
+                        'dosen' => 'Ahmad Fauzi, M.T.',
                         'ruangan' => 'Ruang C.105',
                     ],
                 ],
@@ -66,7 +68,7 @@ class DemoDataSeeder extends Seeder
             [
                 'kode' => 'IF412',
                 'nama' => 'Pemrograman Web',
-                'dosen' => 'Budi Hartono, S.Kom.',
+                'dosen' => ['Budi Hartono, S.Kom.'],
                 'sks' => 4,
                 'warna' => '#10b981',
                 'jadwal' => [

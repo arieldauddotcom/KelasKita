@@ -27,7 +27,8 @@ class MataKuliahRequest extends FormRequest
                 Rule::unique('mata_kuliah', 'kode')->ignore($mataKuliahId),
             ],
             'nama' => ['required', 'string', 'max:120'],
-            'dosen' => ['nullable', 'string', 'max:120'],
+            'dosen' => ['required', 'array', 'min:1'],
+            'dosen.*' => ['required', 'string', 'max:120', 'distinct'],
             'sks' => ['nullable', 'integer', 'between:1,6'],
         ];
     }
@@ -41,6 +42,9 @@ class MataKuliahRequest extends FormRequest
             'kode.required' => 'Kode mata kuliah wajib diisi.',
             'kode.unique' => 'Kode mata kuliah sudah dipakai.',
             'nama.required' => 'Nama mata kuliah wajib diisi.',
+            'dosen.required' => 'Isi minimal satu dosen pengampu.',
+            'dosen.*.required' => 'Nama dosen tidak boleh kosong.',
+            'dosen.*.distinct' => 'Nama dosen tidak boleh sama.',
             'sks.between' => 'SKS harus antara 1 sampai 6.',
         ];
     }

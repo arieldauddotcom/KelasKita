@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['mata_kuliah_id', 'tanggal', 'jam_mulai', 'jam_selesai', 'metode', 'ruangan', 'tautan', 'catatan'])]
+#[Fillable(['mata_kuliah_id', 'tanggal', 'jam_mulai', 'jam_selesai', 'metode', 'dosen', 'ruangan', 'tautan', 'catatan'])]
 class JadwalKuliah extends Model
 {
     /** @use HasFactory<JadwalKuliahFactory> */
@@ -33,6 +33,14 @@ class JadwalKuliah extends Model
     public function jamSelesai(): string
     {
         return substr((string) $this->jam_selesai, 0, 5);
+    }
+
+    /**
+     * Dosen pengampu sesi ini; jatuh ke dosen mata kuliah kalau tidak dipilih.
+     */
+    public function namaDosen(): ?string
+    {
+        return $this->dosen ?: ($this->mataKuliah?->labelDosen() ?: null);
     }
 
     /**

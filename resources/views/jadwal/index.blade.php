@@ -64,8 +64,8 @@
                                         <span class="text-slate-500">{{ $jadwal->ruangan }}</span>
                                     @endif
 
-                                    @if ($jadwal->mataKuliah->dosen)
-                                        <span class="text-slate-400">· {{ $jadwal->mataKuliah->dosen }}</span>
+                                    @if ($jadwal->namaDosen())
+                                        <span class="text-slate-400">· {{ $jadwal->namaDosen() }}</span>
                                     @endif
                                 </div>
 

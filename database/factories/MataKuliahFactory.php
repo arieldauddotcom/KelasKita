@@ -20,7 +20,7 @@ class MataKuliahFactory extends Factory
         return [
             'kode' => strtoupper($this->faker->unique()->bothify('??###')),
             'nama' => 'Mata Kuliah '.$this->faker->unique()->words(2, true),
-            'dosen' => $this->faker->name(),
+            'dosen' => [$this->faker->name()],
             'sks' => $this->faker->numberBetween(2, 4),
             'warna' => $this->faker->randomElement(['#6366f1', '#0ea5e9', '#f97316', '#10b981', '#ec4899']),
         ];
