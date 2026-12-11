@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\MetodeKuliah;
 use App\Enums\StatusTugas;
 use App\Models\JadwalKuliah;
 use App\Models\MataKuliah;
@@ -13,6 +14,8 @@ class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
+        $hariIni = CarbonImmutable::now()->startOfDay();
+
         $daftar = [
             [
                 'kode' => 'IF201',
@@ -21,8 +24,21 @@ class DemoDataSeeder extends Seeder
                 'sks' => 3,
                 'warna' => '#6366f1',
                 'jadwal' => [
-                    ['hari' => 1, 'jam_mulai' => '08:00', 'jam_selesai' => '09:40', 'ruangan' => 'Lab Komputer 1'],
-                    ['hari' => 3, 'jam_mulai' => '10:00', 'jam_selesai' => '11:40', 'ruangan' => 'Ruang B.201'],
+                    [
+                        'tanggal' => $hariIni->addDay(),
+                        'jam_mulai' => '08:00',
+                        'jam_selesai' => '09:40',
+                        'metode' => MetodeKuliah::TatapMuka,
+                        'ruangan' => 'Lab Komputer 1',
+                    ],
+                    [
+                        'tanggal' => $hariIni->addDays(3),
+                        'jam_mulai' => '10:00',
+                        'jam_selesai' => '11:40',
+                        'metode' => MetodeKuliah::Online,
+                        'tautan' => 'https://meet.google.com/abc-defg-hij',
+                        'catatan' => 'Kelas pengganti, link aktif 10 menit sebelum mulai',
+                    ],
                 ],
             ],
             [
@@ -32,8 +48,20 @@ class DemoDataSeeder extends Seeder
                 'sks' => 3,
                 'warna' => '#0ea5e9',
                 'jadwal' => [
-                    ['hari' => 2, 'jam_mulai' => '13:00', 'jam_selesai' => '14:40', 'ruangan' => 'Lab Basis Data'],
-                    ['hari' => 4, 'jam_mulai' => '08:00', 'jam_selesai' => '09:40', 'ruangan' => 'Ruang C.105'],
+                    [
+                        'tanggal' => $hariIni->addDays(2),
+                        'jam_mulai' => '13:00',
+                        'jam_selesai' => '14:40',
+                        'metode' => MetodeKuliah::TatapMuka,
+                        'ruangan' => 'Lab Basis Data',
+                    ],
+                    [
+                        'tanggal' => $hariIni->addDays(5),
+                        'jam_mulai' => '08:00',
+                        'jam_selesai' => '09:40',
+                        'metode' => MetodeKuliah::TatapMuka,
+                        'ruangan' => 'Ruang C.105',
+                    ],
                 ],
             ],
             [
@@ -43,8 +71,20 @@ class DemoDataSeeder extends Seeder
                 'sks' => 4,
                 'warna' => '#10b981',
                 'jadwal' => [
-                    ['hari' => 3, 'jam_mulai' => '15:00', 'jam_selesai' => '16:40', 'ruangan' => 'Lab Multimedia'],
-                    ['hari' => 5, 'jam_mulai' => '09:00', 'jam_selesai' => '11:30', 'ruangan' => 'Lab Komputer 2'],
+                    [
+                        'tanggal' => $hariIni->addDays(4),
+                        'jam_mulai' => '15:00',
+                        'jam_selesai' => '16:40',
+                        'metode' => MetodeKuliah::Online,
+                        'tautan' => 'https://zoom.us/j/9876543210',
+                    ],
+                    [
+                        'tanggal' => $hariIni->addDays(6),
+                        'jam_mulai' => '09:00',
+                        'jam_selesai' => '11:30',
+                        'metode' => MetodeKuliah::TatapMuka,
+                        'ruangan' => 'Lab Multimedia',
+                    ],
                 ],
             ],
         ];
@@ -61,8 +101,6 @@ class DemoDataSeeder extends Seeder
 
             return [$mataKuliah->kode => $mataKuliah];
         });
-
-        $hariIni = CarbonImmutable::now()->startOfDay();
 
         $tugas = [
             [

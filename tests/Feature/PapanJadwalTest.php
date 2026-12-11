@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Enums\StatusTugas;
+use App\Enums\MetodeKuliah;
 use App\Models\JadwalKuliah;
 use App\Models\MataKuliah;
 use App\Models\Tugas;
@@ -30,14 +30,14 @@ class PapanJadwalTest extends TestCase
 
         JadwalKuliah::factory()->create([
             'mata_kuliah_id' => $mk->id,
-            'hari' => $this->sekarang->addDay()->dayOfWeekIso,
+            'tanggal' => $this->sekarang->addDay()->toDateString(),
             'jam_mulai' => '08:00',
             'jam_selesai' => '09:40',
         ]);
 
         JadwalKuliah::factory()->create([
             'mata_kuliah_id' => $mk->id,
-            'hari' => $this->sekarang->addDays(2)->dayOfWeekIso,
+            'tanggal' => $this->sekarang->addDays(2)->toDateString(),
             'jam_mulai' => '10:00',
             'jam_selesai' => '11:40',
         ]);
@@ -54,32 +54,37 @@ class PapanJadwalTest extends TestCase
 
         JadwalKuliah::factory()->create([
             'mata_kuliah_id' => $mk->id,
-            'hari' => $this->sekarang->dayOfWeekIso,
+            'tanggal' => $this->sekarang->toDateString(),
+        ]);
+
+        JadwalKuliah::factory()->create([
+            'mata_kuliah_id' => MataKuliah::factory()->create(['nama' => 'Jaringan'])->id,
+            'tanggal' => $this->sekarang->addDays(7)->toDateString(),
         ]);
 
         $this->get('/')
             ->assertOk()
             ->assertDontSee('Hari ini')
-            ->assertDontSee('Besok')
+            ->assertDontSee('Algoritma')
             ->assertSee('7 hari lagi')
-            ->assertSee('Algoritma');
+            ->assertSee('Jaringan');
     }
 
     public function test_jadwal_diurutkan_berdasarkan_jam_mulai(): void
     {
         $mk = MataKuliah::factory()->create(['nama' => 'Basis Data']);
-        $hari = $this->sekarang->addDay()->dayOfWeekIso;
+        $tanggal = $this->sekarang->addDay()->toDateString();
 
         JadwalKuliah::factory()->create([
             'mata_kuliah_id' => $mk->id,
-            'hari' => $hari,
+            'tanggal' => $tanggal,
             'jam_mulai' => '13:00',
             'jam_selesai' => '14:40',
         ]);
 
         JadwalKuliah::factory()->create([
             'mata_kuliah_id' => $mk->id,
-            'hari' => $hari,
+            'tanggal' => $tanggal,
             'jam_mulai' => '08:00',
             'jam_selesai' => '09:40',
         ]);
@@ -87,6 +92,38 @@ class PapanJadwalTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSeeInOrder(['08:00', '13:00']);
+    }
+
+    public function test_kelas_online_menampilkan_tautan_dan_kelas_offline_menampilkan_ruangan(): void
+    {
+        $mk = MataKuliah::factory()->create(['nama' => 'Pemrograman Web']);
+
+        JadwalKuliah::factory()->create([
+            'mata_kuliah_id' => $mk->id,
+            'tanggal' => $this->sekarang->addDay()->toDateString(),
+            'jam_mulai' => '08:00',
+            'jam_selesai' => '09:40',
+            'metode' => MetodeKuliah::Online,
+            'ruangan' => null,
+            'tautan' => 'https://meet.google.com/xyz-abcd',
+        ]);
+
+        JadwalKuliah::factory()->create([
+            'mata_kuliah_id' => MataKuliah::factory()->create(['nama' => 'Struktur Data'])->id,
+            'tanggal' => $this->sekarang->addDay()->toDateString(),
+            'jam_mulai' => '10:00',
+            'jam_selesai' => '11:40',
+            'metode' => MetodeKuliah::TatapMuka,
+            'ruangan' => 'Lab Komputer 1',
+            'tautan' => null,
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Online')
+            ->assertSee('Tatap muka')
+            ->assertSee('https://meet.google.com/xyz-abcd', false)
+            ->assertSee('Lab Komputer 1');
     }
 
     public function test_papan_menampilkan_kondisi_kosong(): void
@@ -105,14 +142,13 @@ class PapanJadwalTest extends TestCase
             'mata_kuliah_id' => $mk->id,
             'judul' => 'Tugas Mendesak',
             'deadline' => now()->addDay(),
-            'status' => StatusTugas::Belum,
         ]);
 
         Tugas::factory()->create([
             'mata_kuliah_id' => $mk->id,
             'judul' => 'Tugas Beres',
             'deadline' => now()->subDay(),
-            'status' => StatusTugas::Selesai,
+            'status' => \App\Enums\StatusTugas::Selesai,
         ]);
 
         $this->get('/')

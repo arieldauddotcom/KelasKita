@@ -11,13 +11,14 @@ return new class extends Migration
         Schema::create('jadwal_kuliah', function (Blueprint $table) {
             $table->id();
             $table->foreignId('mata_kuliah_id')->constrained('mata_kuliah')->cascadeOnDelete();
-            $table->unsignedTinyInteger('hari'); // 1 = Senin ... 7 = Minggu
+            $table->date('tanggal')->index();
             $table->time('jam_mulai');
             $table->time('jam_selesai');
+            $table->string('metode')->default('tatap-muka');
             $table->string('ruangan')->nullable();
+            $table->string('tautan')->nullable();
+            $table->string('catatan')->nullable();
             $table->timestamps();
-
-            $table->index(['hari', 'jam_mulai']);
         });
     }
 

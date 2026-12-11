@@ -2,14 +2,14 @@
 
 namespace App\Models;
 
-use App\Support\Tanggal;
+use App\Enums\MetodeKuliah;
 use Database\Factories\JadwalKuliahFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['mata_kuliah_id', 'hari', 'jam_mulai', 'jam_selesai', 'ruangan'])]
+#[Fillable(['mata_kuliah_id', 'tanggal', 'jam_mulai', 'jam_selesai', 'metode', 'ruangan', 'tautan', 'catatan'])]
 class JadwalKuliah extends Model
 {
     /** @use HasFactory<JadwalKuliahFactory> */
@@ -25,11 +25,6 @@ class JadwalKuliah extends Model
         return $this->belongsTo(MataKuliah::class);
     }
 
-    public function namaHari(): string
-    {
-        return Tanggal::namaHari((int) $this->hari);
-    }
-
     public function jamMulai(): string
     {
         return substr((string) $this->jam_mulai, 0, 5);
@@ -41,12 +36,21 @@ class JadwalKuliah extends Model
     }
 
     /**
+     * Ruangan untuk kelas tatap muka, tautan untuk kelas online.
+     */
+    public function lokasi(): ?string
+    {
+        return $this->metode === MetodeKuliah::Online ? $this->tautan : $this->ruangan;
+    }
+
+    /**
      * @return array<string, string>
      */
     protected function casts(): array
     {
         return [
-            'hari' => 'integer',
+            'tanggal' => 'date',
+            'metode' => MetodeKuliah::class,
         ];
     }
 }

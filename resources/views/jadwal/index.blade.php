@@ -48,14 +48,30 @@
                                     </span>
                                 </div>
 
-                                @if ($jadwal->ruangan || $jadwal->mataKuliah->dosen)
-                                    <p class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
-                                        @if ($jadwal->ruangan)
-                                            <span>{{ $jadwal->ruangan }}</span>
+                                <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                                    <span class="rounded-full px-2 py-0.5 font-medium {{ $jadwal->metode->badgeClasses() }}">
+                                        {{ $jadwal->metode->label() }}
+                                    </span>
+
+                                    @if ($jadwal->metode === \App\Enums\MetodeKuliah::Online)
+                                        @if ($jadwal->tautan)
+                                            <a href="{{ $jadwal->tautan }}" target="_blank" rel="noopener"
+                                               class="font-medium text-indigo-600 hover:underline">
+                                                Buka kelas online
+                                            </a>
                                         @endif
-                                        @if ($jadwal->mataKuliah->dosen)
-                                            <span>{{ $jadwal->mataKuliah->dosen }}</span>
-                                        @endif
+                                    @elseif ($jadwal->ruangan)
+                                        <span class="text-slate-500">{{ $jadwal->ruangan }}</span>
+                                    @endif
+
+                                    @if ($jadwal->mataKuliah->dosen)
+                                        <span class="text-slate-400">· {{ $jadwal->mataKuliah->dosen }}</span>
+                                    @endif
+                                </div>
+
+                                @if ($jadwal->catatan)
+                                    <p class="mt-2 rounded-lg bg-amber-50 px-2 py-1 text-xs text-amber-700">
+                                        {{ $jadwal->catatan }}
                                     </p>
                                 @endif
                             </article>

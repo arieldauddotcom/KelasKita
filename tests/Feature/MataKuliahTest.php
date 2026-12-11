@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\MetodeKuliah;
 use App\Models\JadwalKuliah;
 use App\Models\MataKuliah;
 use App\Models\Tugas;
@@ -49,33 +50,95 @@ class MataKuliahTest extends TestCase
         $this->assertSame('Nama Baru', $mk->fresh()->nama);
     }
 
-    public function test_jadwal_bisa_ditambahkan(): void
+    public function test_jadwal_tatap_muka_bisa_ditambahkan(): void
     {
         $mk = MataKuliah::factory()->create();
+        $tanggal = now()->addDays(2)->toDateString();
 
         $this->post("/mata-kuliah/{$mk->id}/jadwal", [
-            'hari' => 1,
+            'tanggal' => $tanggal,
             'jam_mulai' => '08:00',
             'jam_selesai' => '09:40',
+            'metode' => 'tatap-muka',
             'ruangan' => 'Lab 1',
         ])->assertRedirect();
 
-        $this->assertDatabaseHas('jadwal_kuliah', [
-            'mata_kuliah_id' => $mk->id,
-            'hari' => 1,
-            'ruangan' => 'Lab 1',
-        ]);
+        $jadwal = JadwalKuliah::sole();
+
+        $this->assertSame($tanggal, $jadwal->tanggal->toDateString());
+        $this->assertSame(MetodeKuliah::TatapMuka, $jadwal->metode);
+        $this->assertSame('Lab 1', $jadwal->ruangan);
+        $this->assertNull($jadwal->tautan);
     }
 
-    public function test_jam_selesai_harus_setelah_jam_mulai(): void
+    public function test_jadwal_online_bisa_ditambahkan_dengan_tautan(): void
     {
         $mk = MataKuliah::factory()->create();
 
         $this->post("/mata-kuliah/{$mk->id}/jadwal", [
-            'hari' => 1,
+            'tanggal' => now()->addDay()->toDateString(),
+            'jam_mulai' => '13:00',
+            'jam_selesai' => '14:40',
+            'metode' => 'online',
+            'tautan' => 'https://meet.google.com/abc-defg-hij',
+            'ruangan' => 'Ruangan yang tidak dipakai',
+            'catatan' => 'Kelas pengganti',
+        ])->assertRedirect();
+
+        $jadwal = JadwalKuliah::sole();
+
+        $this->assertSame(MetodeKuliah::Online, $jadwal->metode);
+        $this->assertSame('https://meet.google.com/abc-defg-hij', $jadwal->tautan);
+        $this->assertNull($jadwal->ruangan);
+        $this->assertSame('Kelas pengganti', $jadwal->catatan);
+    }
+
+    public function test_ruangan_wajib_untuk_kelas_tatap_muka(): void
+    {
+        $mk = MataKuliah::factory()->create();
+
+        $this->post("/mata-kuliah/{$mk->id}/jadwal", [
+            'tanggal' => now()->addDay()->toDateString(),
+            'jam_mulai' => '08:00',
+            'jam_selesai' => '09:40',
+            'metode' => 'tatap-muka',
+        ])->assertSessionHasErrors('ruangan');
+
+        $this->assertDatabaseCount('jadwal_kuliah', 0);
+    }
+
+    public function test_tautan_wajib_dan_harus_url_valid_untuk_kelas_online(): void
+    {
+        $mk = MataKuliah::factory()->create();
+
+        $this->post("/mata-kuliah/{$mk->id}/jadwal", [
+            'tanggal' => now()->addDay()->toDateString(),
+            'jam_mulai' => '08:00',
+            'jam_selesai' => '09:40',
+            'metode' => 'online',
+        ])->assertSessionHasErrors('tautan');
+
+        $this->post("/mata-kuliah/{$mk->id}/jadwal", [
+            'tanggal' => now()->addDay()->toDateString(),
+            'jam_mulai' => '08:00',
+            'jam_selesai' => '09:40',
+            'metode' => 'online',
+            'tautan' => 'bukan-url',
+        ])->assertSessionHasErrors('tautan');
+
+        $this->assertDatabaseCount('jadwal_kuliah', 0);
+    }
+
+    public function test_tanggal_dan_jam_selesai_divalidasi(): void
+    {
+        $mk = MataKuliah::factory()->create();
+
+        $this->post("/mata-kuliah/{$mk->id}/jadwal", [
             'jam_mulai' => '10:00',
             'jam_selesai' => '09:00',
-        ])->assertSessionHasErrors('jam_selesai');
+            'metode' => 'tatap-muka',
+            'ruangan' => 'Lab 1',
+        ])->assertSessionHasErrors(['tanggal', 'jam_selesai']);
 
         $this->assertDatabaseCount('jadwal_kuliah', 0);
     }

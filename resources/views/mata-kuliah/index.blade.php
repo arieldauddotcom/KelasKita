@@ -6,7 +6,9 @@
     <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
             <h1 class="text-2xl font-semibold text-slate-900">Mata Kuliah</h1>
-            <p class="mt-1 text-sm text-slate-500">Kelola daftar mata kuliah dan jadwal kuliahnya.</p>
+            <p class="mt-1 text-sm text-slate-500">
+                Data master mata kuliah beserta jadwal per tanggalnya — bisa tatap muka atau online.
+            </p>
         </div>
         <a href="{{ route('mata-kuliah.create') }}"
            class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
@@ -14,7 +16,7 @@
         </a>
     </div>
 
-    @if ($errors->hasAny(['hari', 'jam_mulai', 'jam_selesai', 'ruangan']))
+    @if ($errors->hasAny(['tanggal', 'jam_mulai', 'jam_selesai', 'metode', 'ruangan', 'tautan', 'catatan']))
         <div class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
             {{ $errors->first() }}
         </div>
@@ -53,10 +55,28 @@
                 <p class="mb-2 text-xs font-semibold tracking-wide text-slate-400 uppercase">Jadwal</p>
 
                 @forelse ($mk->jadwal as $jadwal)
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 py-1 text-sm">
-                        <span class="font-medium text-slate-700">{{ $jadwal->namaHari() }}</span>
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5 text-sm">
+                        <span class="w-44 shrink-0 font-medium text-slate-700">
+                            {{ \App\Support\Tanggal::lengkap($jadwal->tanggal) }}
+                        </span>
                         <span class="text-slate-600">{{ $jadwal->jamMulai() }}–{{ $jadwal->jamSelesai() }}</span>
-                        <span class="text-xs text-slate-400">{{ $jadwal->ruangan }}</span>
+                        <span class="rounded-full px-2 py-0.5 text-[11px] font-medium {{ $jadwal->metode->badgeClasses() }}">
+                            {{ $jadwal->metode->label() }}
+                        </span>
+
+                        @if ($jadwal->metode === \App\Enums\MetodeKuliah::Online)
+                            @if ($jadwal->tautan)
+                                <a href="{{ $jadwal->tautan }}" target="_blank" rel="noopener"
+                                   class="text-xs text-indigo-600 hover:underline">Buka tautan</a>
+                            @endif
+                        @elseif ($jadwal->ruangan)
+                            <span class="text-xs text-slate-400">{{ $jadwal->ruangan }}</span>
+                        @endif
+
+                        @if ($jadwal->catatan)
+                            <span class="text-xs text-slate-400">· {{ $jadwal->catatan }}</span>
+                        @endif
+
                         <form method="POST"
                               action="{{ route('mata-kuliah.jadwal.destroy', [$mk, $jadwal]) }}"
                               class="ml-auto">
@@ -70,19 +90,46 @@
                 @endforelse
 
                 <form method="POST" action="{{ route('mata-kuliah.jadwal.store', $mk) }}"
-                      class="mt-3 flex flex-wrap items-end gap-2">
+                      class="jadwal-form mt-3 flex flex-wrap items-end gap-2 rounded-lg bg-slate-50 p-3">
                     @csrf
-                    <select name="hari" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs">
-                        @for ($i = 1; $i <= 7; $i++)
-                            <option value="{{ $i }}">{{ \App\Support\Tanggal::namaHari($i) }}</option>
-                        @endfor
-                    </select>
-                    <input type="time" name="jam_mulai" value="08:00" required
-                           class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs">
-                    <input type="time" name="jam_selesai" value="09:40" required
-                           class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs">
-                    <input type="text" name="ruangan" placeholder="Ruangan" maxlength="60"
-                           class="w-32 rounded-lg border border-slate-300 px-2 py-1.5 text-xs">
+                    <label class="flex flex-col gap-1 text-[11px] font-medium text-slate-500">
+                        Tanggal
+                        <input type="date" name="tanggal" required
+                               value="{{ now()->addDay()->toDateString() }}"
+                               class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs text-slate-700">
+                    </label>
+                    <label class="flex flex-col gap-1 text-[11px] font-medium text-slate-500">
+                        Mulai
+                        <input type="time" name="jam_mulai" value="08:00" required
+                               class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs text-slate-700">
+                    </label>
+                    <label class="flex flex-col gap-1 text-[11px] font-medium text-slate-500">
+                        Selesai
+                        <input type="time" name="jam_selesai" value="09:40" required
+                               class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs text-slate-700">
+                    </label>
+                    <label class="flex flex-col gap-1 text-[11px] font-medium text-slate-500">
+                        Metode
+                        <select name="metode" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-700">
+                            <option value="tatap-muka">Tatap muka</option>
+                            <option value="online">Online</option>
+                        </select>
+                    </label>
+                    <label data-metode="tatap-muka" class="flex flex-col gap-1 text-[11px] font-medium text-slate-500">
+                        Ruangan
+                        <input type="text" name="ruangan" maxlength="60" placeholder="Lab Komputer 1"
+                               class="w-36 rounded-lg border border-slate-300 px-2 py-1.5 text-xs text-slate-700">
+                    </label>
+                    <label data-metode="online" class="hidden flex-col gap-1 text-[11px] font-medium text-slate-500">
+                        Tautan kelas
+                        <input type="url" name="tautan" maxlength="255" placeholder="https://meet.google.com/..."
+                               class="w-56 rounded-lg border border-slate-300 px-2 py-1.5 text-xs text-slate-700">
+                    </label>
+                    <label class="flex flex-col gap-1 text-[11px] font-medium text-slate-500">
+                        Catatan
+                        <input type="text" name="catatan" maxlength="120" placeholder="mis. kelas pengganti"
+                               class="w-40 rounded-lg border border-slate-300 px-2 py-1.5 text-xs text-slate-700">
+                    </label>
                     <button class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-900">
                         + Jadwal
                     </button>
@@ -99,4 +146,21 @@
             </a>
         </div>
     @endforelse
+
+    <script>
+        document.querySelectorAll('.jadwal-form select[name="metode"]').forEach(function (select) {
+            var form = select.closest('form');
+
+            var perbarui = function () {
+                form.querySelectorAll('[data-metode]').forEach(function (el) {
+                    var cocok = el.dataset.metode === select.value;
+                    el.classList.toggle('hidden', ! cocok);
+                    el.classList.toggle('flex', cocok);
+                });
+            };
+
+            select.addEventListener('change', perbarui);
+            perbarui();
+        });
+    </script>
 @endsection

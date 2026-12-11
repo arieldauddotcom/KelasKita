@@ -14,7 +14,7 @@ class MataKuliahController extends Controller
     public function index(): View
     {
         $mataKuliah = MataKuliah::query()
-            ->with(['jadwal' => fn ($query) => $query->orderBy('hari')->orderBy('jam_mulai')])
+            ->with(['jadwal' => fn ($query) => $query->orderBy('tanggal')->orderBy('jam_mulai')])
             ->withCount('tugas')
             ->orderBy('kode')
             ->get();
@@ -65,7 +65,15 @@ class MataKuliahController extends Controller
 
     public function storeJadwal(JadwalKuliahRequest $request, MataKuliah $mataKuliah): RedirectResponse
     {
-        $mataKuliah->jadwal()->create($request->validated());
+        $data = $request->validated();
+
+        if ($data['metode'] === 'online') {
+            $data['ruangan'] = null;
+        } else {
+            $data['tautan'] = null;
+        }
+
+        $mataKuliah->jadwal()->create($data);
 
         return back()->with('sukses', 'Jadwal berhasil ditambahkan.');
     }
