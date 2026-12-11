@@ -88,6 +88,14 @@ class DemoDataSeeder extends Seeder
                     ],
                 ],
             ],
+            [
+                'kode' => 'A5',
+                'nama' => 'Data Pengelolaan Jaringan',
+                'dosen' => ['Fulan', 'Usman'],
+                'sks' => 3,
+                'warna' => '#6366f1',
+                'jadwal' => [],
+            ],
         ];
 
         $mataKuliah = collect($daftar)->mapWithKeys(function (array $data) {

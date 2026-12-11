@@ -139,7 +139,7 @@ touch database/database.sqlite
 Lalu:
 
 ```bash
-php artisan migrate --seed   # skema + data demo (3 mata kuliah, 6 jadwal, 6 tugas)
+php artisan migrate --seed   # skema + data demo (4 mata kuliah, 6 jadwal, 6 tugas)
 npm install
 npm run dev                  # atau: npm run build
 php artisan serve
