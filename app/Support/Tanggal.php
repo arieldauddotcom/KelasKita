@@ -54,7 +54,7 @@ final class Tanggal
     }
 
     /**
-     * Label relatif terhadap hari ini, mis. "Besok", "Lusa", "3 hari lagi", "Terlambat".
+     * Label relatif terhadap hari ini, mis. "Besok", "Lusa", "3 hari lagi", "Kemarin".
      */
     public static function labelRelatif(CarbonInterface $tanggal, ?CarbonInterface $acuan = null): string
     {

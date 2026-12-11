@@ -30,14 +30,14 @@ class Tugas extends Model
      *
      * @param  Builder<Tugas>  $query
      */
-    public function scopeTerlambat(Builder $query, ?CarbonInterface $sekarang = null): void
+    public function scopeLewatTenggat(Builder $query, ?CarbonInterface $sekarang = null): void
     {
         $sekarang ??= CarbonImmutable::now();
 
         $query->where('deadline', '<', $sekarang);
     }
 
-    public function sudahTerlambat(?CarbonInterface $sekarang = null): bool
+    public function tenggatLewat(?CarbonInterface $sekarang = null): bool
     {
         $sekarang ??= CarbonImmutable::now();
 

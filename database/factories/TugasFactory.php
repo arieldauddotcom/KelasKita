@@ -27,7 +27,7 @@ class TugasFactory extends Factory
         ];
     }
 
-    public function terlambat(): static
+    public function lewatTenggat(): static
     {
         return $this->state(fn () => [
             'deadline' => CarbonImmutable::now()->subDays(2)->setTime(23, 59),

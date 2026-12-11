@@ -117,8 +117,8 @@
                 <div class="mb-5">
                     <p @class([
                         'mb-2 flex items-center gap-2 text-[11px] font-semibold tracking-wide uppercase',
-                        'text-rose-600' => $label === 'Terlambat',
-                        'text-slate-500' => $label !== 'Terlambat',
+                        'text-rose-600' => $label === \App\Support\GrupTugas::TENGGAT_LEWAT,
+                        'text-slate-500' => $label !== \App\Support\GrupTugas::TENGGAT_LEWAT,
                     ])>
                         {{ $label }}
                         <span class="rounded-full bg-slate-200 px-1.5 text-[10px] font-medium text-slate-600">
@@ -138,8 +138,8 @@
                                     </span>
                                     <span @class([
                                         'ml-auto text-[11px] font-medium',
-                                        'text-rose-600' => $tugas->sudahTerlambat(),
-                                        'text-slate-500' => ! $tugas->sudahTerlambat(),
+                                        'text-rose-600' => $tugas->tenggatLewat(),
+                                        'text-slate-500' => ! $tugas->tenggatLewat(),
                                     ])>
                                         {{ \App\Support\Tanggal::labelRelatif($tugas->deadline) }}
                                     </span>

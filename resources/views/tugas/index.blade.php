@@ -75,11 +75,6 @@
                                         {{ $tugas->mataKuliah->kode }}
                                     </span>
                                     <span class="text-xs text-slate-500">{{ $tugas->mataKuliah->nama }}</span>
-                                    @if ($tugas->sudahTerlambat())
-                                        <span class="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-medium text-white">
-                                            Terlambat
-                                        </span>
-                                    @endif
                                 </div>
 
                                 <h3 class="mt-1 font-medium text-slate-900">{{ $tugas->judul }}</h3>
