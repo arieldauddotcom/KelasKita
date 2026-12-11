@@ -4,6 +4,23 @@ Papan informasi kelas untuk satu angkatan: **jadwal kuliah** beberapa hari ke de
 
 Zona waktu aplikasi: **Asia/Makassar (WITA)**. Semua tanggal dan jam yang ditampilkan memakai WITA, tidak mengikuti zona waktu perangkat.
 
+## Latar belakang
+
+Informasi kelas biasanya tersebar: jadwal di grup chat, perubahan jam atau ruangan di pesan yang tenggelam, tugas di caption unggahan, dan pengingat deadline di kepala masing-masing. Akibatnya satu orang telat tahu kelas dipindah, yang lain lupa tenggat, dan tidak ada satu tempat yang bisa dicek bersama.
+
+Jadwal kuliah juga jarang benar-benar tetap. Kelas pengganti, jam yang bergeser, sesi mendadak online, atau dosen pengampu yang berganti tiap pertemuan (team teaching) membuat format "jadwal pelajaran tetap per hari" cepat basi. Sementara daftar tugas pribadi dengan penanda "selesai" tidak cocok untuk kelas yang dipakai bersama — status tiap orang berbeda, sedangkan yang dibutuhkan hanya satu tenggat yang sama.
+
+## Solusi
+
+KelasKita menyatukan dua hal yang paling sering dicari ke satu beranda: **jadwal beberapa hari ke depan** dan **tugas yang tenggatnya mendekat**.
+
+- **Satu sumber informasi.** Cukup satu tautan untuk seluruh kelas; tidak perlu login, tidak ada data yang harus dibagikan ulang di grup chat.
+- **Jadwal disimpan per tanggal**, bukan per pola mingguan. Kelas pengganti atau sesi online ditambahkan sebagai entri baru, dan tiap entri mencatat metode, ruangan/tautan, serta dosen yang mengajar saat itu.
+- **Tenggat, bukan status.** Tugas diurutkan menurut deadline dan dikelompokkan Hari ini, Besok, Minggu ini, Nanti; yang sudah lewat dipindah ke Riwayat tugas supaya daftar utama tetap bersih.
+- **Beranda yang langsung menjawab "besok kuliah apa?".** Papan jadwal hanya menampilkan 7 hari ke depan, jadi yang tampil selalu relevan.
+- **Waktu tunggal.** Semua tanggal dan jam memakai WITA agar tidak ada selisih antara pengguna yang berbeda perangkat.
+- **Tanpa hambatan masuk.** Siapa pun di kelas bisa langsung menambah atau membetulkan data dari HP atau laptop, tanpa akun dan tanpa aplikasi tambahan.
+
 ## Fitur
 
 - **Beranda dua kolom**
