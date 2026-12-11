@@ -1,58 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# KelasKita
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Papan informasi kelas untuk satu angkatan: **jadwal kuliah** beberapa hari ke depan dan **daftar tugas** berdeadline, dalam satu beranda. Tanpa login, tanpa akun — semua orang di kelas melihat informasi yang sama dan siapa pun bisa menambah atau mengubahnya.
 
-## About Laravel
+Zona waktu aplikasi: **Asia/Makassar (WITA)**. Semua tanggal dan jam yang ditampilkan memakai WITA, tidak mengikuti zona waktu perangkat.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Beranda dua kolom**
+  - Jadwal kuliah **besok sampai 7 hari ke depan**, dikelompokkan per tanggal dengan label relatif ("Besok", "Lusa", "3 hari lagi", …). Hari tanpa jadwal tidak ditampilkan.
+  - Daftar tugas di sidebar, dikelompokkan jadi Terlambat, Hari ini, Besok, Minggu ini, dan Nanti.
+- **Jadwal per tanggal, bukan per hari minggu.** Jam kuliah sering bergeser dan metode bisa berubah, jadi setiap entri jadwal menyimpan tanggal, jam mulai/selesai, dan metode:
+  - **Tatap muka** → wajib isi ruangan.
+  - **Online** → wajib isi tautan (URL) kelas.
+  - Kolom catatan opsional untuk info seperti "kelas pengganti" atau "link aktif 10 menit sebelum mulai".
+- **Data master mata kuliah**: kode, nama, dosen, SKS, warna label. Menghapus mata kuliah ikut menghapus jadwal dan tugasnya.
+- **Kelola tugas**: judul, mata kuliah, deskripsi opsional, deadline. Tugas tidak punya status — aplikasi ini untuk kelas bersama, bukan daftar tugas pribadi, jadi penanda "selesai" tidak bermakna. Tugas lewat deadline otomatis diberi label **Terlambat**.
+- **Filter daftar tugas per mata kuliah** di `/tugas`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Stack
 
-## Learning Laravel
+- Laravel 13.46 (PHP 8.3+), Blade, Tailwind CSS v4 + Vite
+- Database: SQLite (default `.env.example`) atau MySQL/MariaDB
+- Tes: PHPUnit 12
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Menjalankan
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Atur koneksi database di `.env`. Untuk SQLite:
 
-## Contributing
+```bash
+touch database/database.sqlite
+# .env: DB_CONNECTION=sqlite
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Lalu:
 
-## Code of Conduct
+```bash
+php artisan migrate --seed   # skema + data demo (3 mata kuliah, 6 jadwal, 6 tugas)
+npm install
+npm run dev                  # atau: npm run build
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Buka `http://localhost:8000`.
 
-## Security Vulnerabilities
+> Data demo di `database/seeders/DemoDataSeeder.php` memakai tanggal relatif terhadap hari ini, jadi jadwal dan tugasnya selalu terlihat "dekat".
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Halaman
 
-## License
+| URL | Isi |
+| --- | --- |
+| `/` | Beranda: papan jadwal 7 hari + daftar tugas |
+| `/tugas` | Semua tugas, filter per mata kuliah |
+| `/tugas/create`, `/tugas/{id}/edit` | Form tambah/ubah tugas |
+| `/mata-kuliah` | Daftar mata kuliah + jadwal per tanggal, form tambah jadwal inline |
+| `/mata-kuliah/create`, `/mata-kuliah/{id}/edit` | Form tambah/ubah mata kuliah |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Struktur penting
+
+```
+app/Enums/MetodeKuliah.php          TatapMuka / Online + label & warna badge
+app/Http/Controllers/               PapanJadwalController, TugasController, MataKuliahController
+app/Http/Requests/                  JadwalKuliahRequest, StoreTugasRequest, …
+app/Models/                         MataKuliah, JadwalKuliah, Tugas
+app/Support/Tanggal.php             Label tanggal relatif & format panjang (WITA)
+app/Support/GrupTugas.php           Pengelompokan tugas berdasarkan deadline
+database/seeders/DemoDataSeeder.php Data demo
+```
+
+Tabel: `mata_kuliah` → `jadwal_kuliah` (1:N) dan `tugas` (1:N), keduanya `cascadeOnDelete`.
+
+## Tes
+
+```bash
+php artisan test
+```
+
+Mencakup pengelompokan tanggal di beranda, urutan jam, tampilan online vs tatap muka, validasi jadwal dan tugas, filter mata kuliah, serta penghapusan berantai.
+
+## Catatan
+
+- **Tanpa autentikasi.** Siapa pun yang bisa membuka aplikasi bisa menambah, mengubah, dan menghapus data. Jangan taruh kredensial atau data sensitif di sini.
+- Migrasi awal sempat diubah langsung saat pengembangan. Kalau punya database lama, jalankan `php artisan migrate:fresh --seed` — jangan `migrate` biasa.
+- `database/*.sqlite` di-`.gitignore`.
+- Setelah mengubah `resources/views/**`, jalankan `npm run build` agar kelas Tailwind baru ikut ter-compile (Tailwind v4 memindai saat build).
+
+## Lisensi
+
+MIT.
