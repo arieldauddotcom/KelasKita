@@ -13,7 +13,6 @@ Route::controller(TugasController::class)->group(function () {
     Route::post('/tugas', 'store')->name('tugas.store');
     Route::get('/tugas/{tugas}/edit', 'edit')->name('tugas.edit');
     Route::put('/tugas/{tugas}', 'update')->name('tugas.update');
-    Route::patch('/tugas/{tugas}/status', 'ubahStatus')->name('tugas.status');
     Route::delete('/tugas/{tugas}', 'destroy')->name('tugas.destroy');
 });
 

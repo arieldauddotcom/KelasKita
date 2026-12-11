@@ -35,22 +35,6 @@
         @enderror
     </label>
 
-    <label class="text-sm">
-        <span class="mb-1 block font-medium text-slate-600">Status</span>
-        <select name="status"
-                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
-            @foreach (\App\Enums\StatusTugas::cases() as $status)
-                <option value="{{ $status->value }}"
-                    @selected(old('status', $tugas?->status?->value ?? \App\Enums\StatusTugas::Belum->value) === $status->value)>
-                    {{ $status->label() }}
-                </option>
-            @endforeach
-        </select>
-        @error('status')
-            <span class="mt-1 block text-xs text-rose-600">{{ $message }}</span>
-        @enderror
-    </label>
-
     <label class="text-sm sm:col-span-2">
         <span class="mb-1 block font-medium text-slate-600">
             Deskripsi <span class="text-slate-400">(opsional)</span>

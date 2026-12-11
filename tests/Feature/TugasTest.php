@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Enums\StatusTugas;
 use App\Models\MataKuliah;
 use App\Models\Tugas;
 use Carbon\CarbonImmutable;
@@ -28,25 +27,16 @@ class TugasTest extends TestCase
             'mata_kuliah_id' => $mk->id,
             'judul' => 'Tugas Lewat',
             'deadline' => now()->subDay(),
-            'status' => StatusTugas::Belum,
         ]);
         Tugas::factory()->create([
             'mata_kuliah_id' => $mk->id,
             'judul' => 'Tugas Sekarang',
             'deadline' => now()->addHour(),
-            'status' => StatusTugas::Belum,
         ]);
         Tugas::factory()->create([
             'mata_kuliah_id' => $mk->id,
             'judul' => 'Tugas Esok',
             'deadline' => now()->addDay(),
-            'status' => StatusTugas::Belum,
-        ]);
-        Tugas::factory()->create([
-            'mata_kuliah_id' => $mk->id,
-            'judul' => 'Tugas Tuntas',
-            'deadline' => now()->subDays(3),
-            'status' => StatusTugas::Selesai,
         ]);
 
         $this->get('/tugas')
@@ -58,7 +48,6 @@ class TugasTest extends TestCase
                 'Tugas Sekarang',
                 'Besok',
                 'Tugas Esok',
-                'Tugas Tuntas',
             ]);
     }
 
@@ -71,7 +60,6 @@ class TugasTest extends TestCase
             'judul' => 'Laporan Praktikum',
             'deskripsi' => 'Kumpulkan dalam format PDF.',
             'deadline' => '2026-12-15T23:59',
-            'status' => 'belum',
         ])->assertRedirect(route('tugas.index'));
 
         $this->assertDatabaseHas('tugas', [
@@ -83,7 +71,7 @@ class TugasTest extends TestCase
     public function test_tugas_baru_wajib_divalidasi(): void
     {
         $this->post('/tugas', [])
-            ->assertSessionHasErrors(['mata_kuliah_id', 'judul', 'deadline', 'status']);
+            ->assertSessionHasErrors(['mata_kuliah_id', 'judul', 'deadline']);
     }
 
     public function test_tugas_bisa_diperbarui(): void
@@ -94,23 +82,9 @@ class TugasTest extends TestCase
             'mata_kuliah_id' => $tugas->mata_kuliah_id,
             'judul' => 'Judul Baru',
             'deadline' => '2026-12-20T10:00',
-            'status' => 'proses',
         ])->assertRedirect(route('tugas.index'));
 
-        $tugas->refresh();
-
-        $this->assertSame('Judul Baru', $tugas->judul);
-        $this->assertSame(StatusTugas::Proses, $tugas->status);
-    }
-
-    public function test_status_tugas_bisa_diubah_cepat(): void
-    {
-        $tugas = Tugas::factory()->create(['status' => StatusTugas::Belum]);
-
-        $this->patch("/tugas/{$tugas->id}/status", ['status' => 'selesai'])
-            ->assertRedirect();
-
-        $this->assertSame(StatusTugas::Selesai, $tugas->fresh()->status);
+        $this->assertSame('Judul Baru', $tugas->fresh()->judul);
     }
 
     public function test_tugas_bisa_dihapus(): void
@@ -123,24 +97,17 @@ class TugasTest extends TestCase
         $this->assertDatabaseMissing('tugas', ['id' => $tugas->id]);
     }
 
-    public function test_filter_status_menyaring_daftar(): void
+    public function test_filter_mata_kuliah_menyaring_daftar(): void
     {
-        $mk = MataKuliah::factory()->create();
+        $if201 = MataKuliah::factory()->create(['kode' => 'IF201']);
+        $if305 = MataKuliah::factory()->create(['kode' => 'IF305']);
 
-        Tugas::factory()->create([
-            'mata_kuliah_id' => $mk->id,
-            'judul' => 'Masih Berjalan',
-            'status' => StatusTugas::Belum,
-        ]);
-        Tugas::factory()->create([
-            'mata_kuliah_id' => $mk->id,
-            'judul' => 'Sudah Tuntas',
-            'status' => StatusTugas::Selesai,
-        ]);
+        Tugas::factory()->create(['mata_kuliah_id' => $if201->id, 'judul' => 'Tugas Cloud']);
+        Tugas::factory()->create(['mata_kuliah_id' => $if305->id, 'judul' => 'Tugas Database']);
 
-        $this->get('/tugas?status=selesai')
+        $this->get("/tugas?mata_kuliah={$if305->id}")
             ->assertOk()
-            ->assertSee('Sudah Tuntas')
-            ->assertDontSee('Masih Berjalan');
+            ->assertSee('Tugas Database')
+            ->assertDontSee('Tugas Cloud');
     }
 }

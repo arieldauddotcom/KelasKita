@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Enums\StatusTugas;
 use App\Models\MataKuliah;
 use App\Models\Tugas;
 use Carbon\CarbonImmutable;
@@ -25,20 +24,13 @@ class TugasFactory extends Factory
             'judul' => ucfirst($this->faker->sentence(4)),
             'deskripsi' => $this->faker->paragraph(),
             'deadline' => CarbonImmutable::now()->addDays($this->faker->numberBetween(0, 14))->setTime(23, 59),
-            'status' => StatusTugas::Belum,
         ];
-    }
-
-    public function selesai(): static
-    {
-        return $this->state(fn () => ['status' => StatusTugas::Selesai]);
     }
 
     public function terlambat(): static
     {
         return $this->state(fn () => [
             'deadline' => CarbonImmutable::now()->subDays(2)->setTime(23, 59),
-            'status' => StatusTugas::Belum,
         ]);
     }
 }

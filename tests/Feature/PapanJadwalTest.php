@@ -144,18 +144,10 @@ class PapanJadwalTest extends TestCase
             'deadline' => now()->addDay(),
         ]);
 
-        Tugas::factory()->create([
-            'mata_kuliah_id' => $mk->id,
-            'judul' => 'Tugas Beres',
-            'deadline' => now()->subDay(),
-            'status' => \App\Enums\StatusTugas::Selesai,
-        ]);
-
         $this->get('/')
             ->assertOk()
             ->assertSee('Tugas')
             ->assertSee('Tugas Mendesak')
-            ->assertSeeInOrder(['Besok', 'Tugas Mendesak'])
-            ->assertDontSee('Tugas Beres');
+            ->assertSeeInOrder(['Besok', 'Tugas Mendesak']);
     }
 }

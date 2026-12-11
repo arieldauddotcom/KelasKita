@@ -14,11 +14,9 @@ return new class extends Migration
             $table->string('judul', 150);
             $table->text('deskripsi')->nullable();
             $table->dateTime('deadline');
-            $table->string('status', 20)->default('belum');
             $table->timestamps();
 
             $table->index('deadline');
-            $table->index('status');
         });
     }
 

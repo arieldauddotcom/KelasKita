@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Enums\MetodeKuliah;
-use App\Enums\StatusTugas;
 use App\Models\JadwalKuliah;
 use App\Models\MataKuliah;
 use App\Models\Tugas;
@@ -108,40 +107,34 @@ class DemoDataSeeder extends Seeder
                 'judul' => 'Implementasi Binary Search Tree',
                 'deskripsi' => 'Buat program BST dengan operasi insert, delete, dan traversal in-order.',
                 'deadline' => $hariIni->subDays(2)->setTime(23, 59),
-                'status' => StatusTugas::Belum,
             ],
             [
                 'kode' => 'IF305',
                 'judul' => 'Normalisasi Skema Inventaris',
                 'deskripsi' => 'Normalisasi sampai 3NF dan buat diagram relasinya.',
                 'deadline' => $hariIni->setTime(21, 0),
-                'status' => StatusTugas::Proses,
             ],
             [
                 'kode' => 'IF412',
                 'judul' => 'Landing Page Portfolio',
                 'deskripsi' => 'Halaman responsif dengan HTML dan Tailwind CSS.',
                 'deadline' => $hariIni->addDay()->setTime(23, 59),
-                'status' => StatusTugas::Belum,
             ],
             [
                 'kode' => 'IF201',
                 'judul' => 'Latihan Kompleksitas Algoritma',
                 'deskripsi' => 'Analisis notasi Big-O untuk 10 algoritma sorting.',
                 'deadline' => $hariIni->addDays(4)->setTime(23, 59),
-                'status' => StatusTugas::Belum,
             ],
             [
                 'kode' => 'IF305',
                 'judul' => 'Kuis Query Lanjutan',
                 'deadline' => $hariIni->addDays(9)->setTime(9, 0),
-                'status' => StatusTugas::Belum,
             ],
             [
                 'kode' => 'IF412',
                 'judul' => 'Setup Repository Proyek Akhir',
                 'deadline' => $hariIni->subDays(5)->setTime(23, 59),
-                'status' => StatusTugas::Selesai,
             ],
         ];
 

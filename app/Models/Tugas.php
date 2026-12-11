@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\StatusTugas;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Database\Factories\TugasFactory;
@@ -12,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['mata_kuliah_id', 'judul', 'deskripsi', 'deadline', 'status'])]
+#[Fillable(['mata_kuliah_id', 'judul', 'deskripsi', 'deadline'])]
 class Tugas extends Model
 {
     /** @use HasFactory<TugasFactory> */
@@ -27,7 +26,7 @@ class Tugas extends Model
     }
 
     /**
-     * Tugas yang deadlinenya sudah lewat dan belum selesai.
+     * Tugas yang deadlinenya sudah lewat.
      *
      * @param  Builder<Tugas>  $query
      */
@@ -35,23 +34,14 @@ class Tugas extends Model
     {
         $sekarang ??= CarbonImmutable::now();
 
-        $query->where('deadline', '<', $sekarang)
-            ->where('status', '!=', StatusTugas::Selesai->value);
-    }
-
-    /**
-     * @param  Builder<Tugas>  $query
-     */
-    public function scopeBelumSelesai(Builder $query): void
-    {
-        $query->where('status', '!=', StatusTugas::Selesai->value);
+        $query->where('deadline', '<', $sekarang);
     }
 
     public function sudahTerlambat(?CarbonInterface $sekarang = null): bool
     {
         $sekarang ??= CarbonImmutable::now();
 
-        return $this->status !== StatusTugas::Selesai && $this->deadline->lt($sekarang);
+        return $this->deadline->lt($sekarang);
     }
 
     /**
@@ -61,7 +51,6 @@ class Tugas extends Model
     {
         return [
             'deadline' => 'datetime',
-            'status' => StatusTugas::class,
         ];
     }
 }

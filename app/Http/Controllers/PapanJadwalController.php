@@ -47,7 +47,7 @@ class PapanJadwalController extends Controller
                 ->with('mataKuliah')
                 ->orderBy('deadline')
                 ->get()
-        )->except(['Selesai']);
+        );
 
         return view('jadwal.index', [
             'hari' => $hari,
