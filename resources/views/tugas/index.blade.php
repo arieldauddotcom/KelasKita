@@ -18,7 +18,7 @@
           class="mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
         <label class="text-sm">
             <span class="mb-1 block font-medium text-slate-600">Mata kuliah</span>
-            <select name="mata_kuliah"
+            <select name="mata_kuliah" onchange="this.form.submit()"
                     class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
                 <option value="">Semua</option>
                 @foreach ($mataKuliah as $mk)
@@ -28,10 +28,6 @@
                 @endforeach
             </select>
         </label>
-
-        <button class="rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-900">
-            Terapkan
-        </button>
 
         @if (request()->filled('mata_kuliah'))
             <a href="{{ route('tugas.index') }}" class="pb-2 text-sm text-slate-500 underline hover:text-slate-700">
