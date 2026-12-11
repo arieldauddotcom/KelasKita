@@ -150,4 +150,25 @@ class PapanJadwalTest extends TestCase
             ->assertSee('Tugas Mendesak')
             ->assertSeeInOrder(['Besok', 'Tugas Mendesak']);
     }
+
+    public function test_beranda_tidak_menampilkan_tugas_yang_tenggatnya_lewat(): void
+    {
+        $mk = MataKuliah::factory()->create(['kode' => 'IF201', 'nama' => 'Struktur Data']);
+
+        Tugas::factory()->create([
+            'mata_kuliah_id' => $mk->id,
+            'judul' => 'Tugas Kemarin',
+            'deadline' => now()->subDay(),
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('Tenggat lewat')
+            ->assertDontSee('Tugas Kemarin');
+
+        $this->get('/tugas')
+            ->assertOk()
+            ->assertSee('Tenggat lewat')
+            ->assertSee('Tugas Kemarin');
+    }
 }
