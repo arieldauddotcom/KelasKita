@@ -17,23 +17,38 @@
                 </span>
             </a>
 
-            <nav class="flex items-center gap-1 rounded-xl bg-slate-100 p-1 text-sm font-medium">
-                <a href="{{ url('/') }}" @class([
-                    'rounded-lg px-3 py-1.5 transition',
-                    'bg-white text-slate-900 shadow-sm' => request()->is('/'),
-                    'text-slate-600 hover:text-slate-900' => ! request()->is('/'),
-                ])>Beranda</a>
-                <a href="{{ url('/tugas') }}" @class([
-                    'rounded-lg px-3 py-1.5 transition',
-                    'bg-white text-slate-900 shadow-sm' => request()->is('tugas*'),
-                    'text-slate-600 hover:text-slate-900' => ! request()->is('tugas*'),
-                ])>Tugas</a>
-                <a href="{{ url('/mata-kuliah') }}" @class([
-                    'rounded-lg px-3 py-1.5 transition',
-                    'bg-white text-slate-900 shadow-sm' => request()->is('mata-kuliah*'),
-                    'text-slate-600 hover:text-slate-900' => ! request()->is('mata-kuliah*'),
-                ])>Mata Kuliah</a>
-            </nav>
+            <div class="flex items-center gap-3">
+                <nav class="flex items-center gap-1 rounded-xl bg-slate-100 p-1 text-sm font-medium">
+                    <a href="{{ url('/') }}" @class([
+                        'rounded-lg px-3 py-1.5 transition',
+                        'bg-white text-slate-900 shadow-sm' => request()->is('/'),
+                        'text-slate-600 hover:text-slate-900' => ! request()->is('/'),
+                    ])>Beranda</a>
+                    <a href="{{ url('/tugas') }}" @class([
+                        'rounded-lg px-3 py-1.5 transition',
+                        'bg-white text-slate-900 shadow-sm' => request()->is('tugas*'),
+                        'text-slate-600 hover:text-slate-900' => ! request()->is('tugas*'),
+                    ])>Tugas</a>
+                    <a href="{{ url('/mata-kuliah') }}" @class([
+                        'rounded-lg px-3 py-1.5 transition',
+                        'bg-white text-slate-900 shadow-sm' => request()->is('mata-kuliah*'),
+                        'text-slate-600 hover:text-slate-900' => ! request()->is('mata-kuliah*'),
+                    ])>Mata Kuliah</a>
+                </nav>
+
+                <button
+                    type="button"
+                    id="tombol-identitas"
+                    aria-label="Lihat identitas pembuat"
+                    aria-haspopup="dialog"
+                    class="grid size-9 place-items-center rounded-full border border-slate-200 text-slate-500 transition hover:border-indigo-300 hover:text-indigo-600 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-600"
+                >
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5" />
+                        <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -50,5 +65,44 @@
     <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-400">
         KelasKita · Waktu Indonesia Tengah (WITA)
     </footer>
+
+    <div
+        id="modal-identitas"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-identitas-judul"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4"
+    >
+        <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+            <div class="flex items-start justify-between gap-4">
+                <h2 id="modal-identitas-judul" class="text-base font-semibold text-slate-900">Identitas</h2>
+                <button
+                    type="button"
+                    data-tutup-identitas
+                    aria-label="Tutup"
+                    class="-mt-1 -mr-1 grid size-7 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <dl class="mt-4 space-y-3 text-sm">
+                <div>
+                    <dt class="text-xs font-medium tracking-wide text-slate-500 uppercase">Nama</dt>
+                    <dd class="mt-0.5 font-medium text-slate-900">MOHAMAD NAZRIL R. DAUD</dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-medium tracking-wide text-slate-500 uppercase">NIM</dt>
+                    <dd class="mt-0.5 font-medium text-slate-900">531424083</dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-medium tracking-wide text-slate-500 uppercase">Kelas</dt>
+                    <dd class="mt-0.5 font-medium text-slate-900">D</dd>
+                </div>
+            </dl>
+
+            <p class="mt-5 text-xs text-slate-400">Tertutup otomatis dalam beberapa detik.</p>
+        </div>
+    </div>
 </body>
 </html>
