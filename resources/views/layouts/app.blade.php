@@ -8,7 +8,7 @@
 </head>
 <body class="flex min-h-full flex-col bg-slate-100 text-slate-800 antialiased">
     <header class="border-b border-slate-200 bg-white">
-        <div class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+        <div class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:py-4">
             <a href="{{ url('/') }}" class="flex items-center gap-3">
                 <span class="grid size-9 place-items-center rounded-xl bg-indigo-600 font-bold text-white">K</span>
                 <span>
@@ -18,19 +18,19 @@
             </a>
 
             <div class="flex items-center gap-3">
-                <nav class="flex items-center gap-1 rounded-xl bg-slate-100 p-1 text-sm font-medium">
+                <nav class="flex items-center gap-0.5 rounded-xl bg-slate-100 p-1 text-[13px] font-medium sm:gap-1 sm:text-sm">
                     <a href="{{ url('/') }}" @class([
-                        'rounded-lg px-3 py-1.5 transition',
+                        'rounded-lg px-2.5 py-1.5 transition sm:px-3',
                         'bg-white text-slate-900 shadow-sm' => request()->is('/'),
                         'text-slate-600 hover:text-slate-900' => ! request()->is('/'),
                     ])>Beranda</a>
                     <a href="{{ url('/tugas') }}" @class([
-                        'rounded-lg px-3 py-1.5 transition',
+                        'rounded-lg px-2.5 py-1.5 transition sm:px-3',
                         'bg-white text-slate-900 shadow-sm' => request()->is('tugas*'),
                         'text-slate-600 hover:text-slate-900' => ! request()->is('tugas*'),
                     ])>Tugas</a>
                     <a href="{{ url('/mata-kuliah') }}" @class([
-                        'rounded-lg px-3 py-1.5 transition',
+                        'rounded-lg px-2.5 py-1.5 transition sm:px-3',
                         'bg-white text-slate-900 shadow-sm' => request()->is('mata-kuliah*'),
                         'text-slate-600 hover:text-slate-900' => ! request()->is('mata-kuliah*'),
                     ])>Mata Kuliah</a>
@@ -53,7 +53,7 @@
         </div>
     </header>
 
-    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-8">
         @if (session('sukses'))
             <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
                 {{ session('sukses') }}

@@ -19,7 +19,7 @@
     @endif
 
     <form method="POST" action="{{ route('tugas.store') }}"
-          class="rounded-2xl border border-slate-200 bg-white p-6">
+          class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
         @csrf
         @include('tugas._form', ['tugas' => null])
 

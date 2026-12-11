@@ -9,17 +9,17 @@
             <p class="mt-1 text-sm text-slate-500">Kelola deadline tugas per mata kuliah.</p>
         </div>
         <a href="{{ route('tugas.create') }}"
-           class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+           class="w-full rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-indigo-700 sm:w-auto">
             + Tambah tugas
         </a>
     </div>
 
     <form method="GET" action="{{ route('tugas.index') }}"
           class="mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
-        <label class="text-sm">
+        <label class="w-full text-sm sm:w-auto">
             <span class="mb-1 block font-medium text-slate-600">Mata kuliah</span>
             <select name="mata_kuliah" onchange="this.form.submit()"
-                    class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm sm:w-auto">
                 <option value="">Semua</option>
                 @foreach ($mataKuliah as $mk)
                     <option value="{{ $mk->id }}" @selected((int) request('mata_kuliah') === $mk->id)>

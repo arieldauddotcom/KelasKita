@@ -11,7 +11,7 @@
     </div>
 
     <form method="POST" action="{{ route('mata-kuliah.update', $mataKuliah) }}"
-          class="rounded-2xl border border-slate-200 bg-white p-6">
+          class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
         @csrf
         @method('PUT')
         @include('mata-kuliah._form', ['mataKuliah' => $mataKuliah])

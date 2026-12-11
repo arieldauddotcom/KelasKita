@@ -11,7 +11,7 @@
             </p>
         </div>
         <a href="{{ route('tugas.create') }}"
-           class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+           class="w-full rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-indigo-700 sm:w-auto">
             + Tambah tugas
         </a>
     </div>
