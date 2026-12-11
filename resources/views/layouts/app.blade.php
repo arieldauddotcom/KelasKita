@@ -22,7 +22,7 @@
                     'rounded-lg px-3 py-1.5 transition',
                     'bg-white text-slate-900 shadow-sm' => request()->is('/'),
                     'text-slate-600 hover:text-slate-900' => ! request()->is('/'),
-                ])>Jadwal</a>
+                ])>Beranda</a>
                 <a href="{{ url('/tugas') }}" @class([
                     'rounded-lg px-3 py-1.5 transition',
                     'bg-white text-slate-900 shadow-sm' => request()->is('tugas*'),

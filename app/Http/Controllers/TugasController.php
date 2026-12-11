@@ -6,11 +6,11 @@ use App\Enums\StatusTugas;
 use App\Http\Requests\StoreTugasRequest;
 use App\Models\MataKuliah;
 use App\Models\Tugas;
+use App\Support\GrupTugas;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 
 class TugasController extends Controller
@@ -28,7 +28,7 @@ class TugasController extends Controller
             ->get();
 
         return view('tugas.index', [
-            'grup' => $this->kelompokkan($tugas),
+            'grup' => GrupTugas::kelompokkan($tugas),
             'mataKuliah' => MataKuliah::orderBy('nama')->get(),
         ]);
     }
@@ -92,31 +92,5 @@ class TugasController extends Controller
         return redirect()
             ->route('tugas.index')
             ->with('sukses', 'Tugas berhasil dihapus.');
-    }
-
-    /**
-     * Kelompokkan tugas berdasarkan jarak deadline terhadap hari ini.
-     *
-     * @param  Collection<int, Tugas>  $tugas
-     * @return Collection<string, Collection<int, Tugas>>
-     */
-    private function kelompokkan(Collection $tugas): Collection
-    {
-        $sekarang = CarbonImmutable::now();
-        $besokAwal = $sekarang->startOfDay()->addDay();
-        $besokAkhir = $besokAwal->endOfDay();
-        $akhirMinggu = $sekarang->endOfWeek();
-
-        $belumSelesai = $tugas->reject(fn (Tugas $t): bool => $t->status === StatusTugas::Selesai);
-        $selesai = $tugas->filter(fn (Tugas $t): bool => $t->status === StatusTugas::Selesai);
-
-        return collect([
-            'Terlambat' => $belumSelesai->filter(fn (Tugas $t): bool => $t->deadline->lt($sekarang)),
-            'Hari ini' => $belumSelesai->filter(fn (Tugas $t): bool => $t->deadline->gte($sekarang) && $t->deadline->isSameDay($sekarang)),
-            'Besok' => $belumSelesai->filter(fn (Tugas $t): bool => $t->deadline->betweenIncluded($besokAwal, $besokAkhir)),
-            'Minggu ini' => $belumSelesai->filter(fn (Tugas $t): bool => $t->deadline->gt($besokAkhir) && $t->deadline->lte($akhirMinggu)),
-            'Nanti' => $belumSelesai->filter(fn (Tugas $t): bool => $t->deadline->gt($akhirMinggu)),
-            'Selesai' => $selesai,
-        ])->map(fn (Collection $daftar): Collection => $daftar->values());
     }
 }

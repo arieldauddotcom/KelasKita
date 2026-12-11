@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\JadwalKuliah;
+use App\Models\Tugas;
+use App\Support\GrupTugas;
 use App\Support\Tanggal;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
@@ -38,8 +40,16 @@ class PapanJadwalController extends Controller
             ->filter(fn (array $entri): bool => $entri['jadwal']->isNotEmpty())
             ->values();
 
+        $grupTugas = GrupTugas::kelompokkan(
+            Tugas::query()
+                ->with('mataKuliah')
+                ->orderBy('deadline')
+                ->get()
+        )->except(['Selesai']);
+
         return view('jadwal.index', [
             'hari' => $hari,
+            'grupTugas' => $grupTugas,
             'zonaWaktu' => config('app.timezone'),
         ]);
     }

@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Enums\StatusTugas;
 use App\Models\JadwalKuliah;
 use App\Models\MataKuliah;
+use App\Models\Tugas;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -91,6 +93,33 @@ class PapanJadwalTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Belum ada jadwal kuliah');
+            ->assertSee('Belum ada jadwal kuliah')
+            ->assertSee('Belum ada tugas aktif');
+    }
+
+    public function test_beranda_juga_menampilkan_tugas_aktif(): void
+    {
+        $mk = MataKuliah::factory()->create(['kode' => 'IF201', 'nama' => 'Struktur Data']);
+
+        Tugas::factory()->create([
+            'mata_kuliah_id' => $mk->id,
+            'judul' => 'Tugas Mendesak',
+            'deadline' => now()->addDay(),
+            'status' => StatusTugas::Belum,
+        ]);
+
+        Tugas::factory()->create([
+            'mata_kuliah_id' => $mk->id,
+            'judul' => 'Tugas Beres',
+            'deadline' => now()->subDay(),
+            'status' => StatusTugas::Selesai,
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Tugas')
+            ->assertSee('Tugas Mendesak')
+            ->assertSeeInOrder(['Besok', 'Tugas Mendesak'])
+            ->assertDontSee('Tugas Beres');
     }
 }
