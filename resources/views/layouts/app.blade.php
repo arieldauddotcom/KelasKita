@@ -44,8 +44,9 @@
                     class="grid size-9 place-items-center rounded-full border border-slate-200 text-slate-500 transition hover:border-indigo-300 hover:text-indigo-600 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-600"
                 >
                     <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="8" r="3.5" />
-                        <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 16v-4" />
+                        <path d="M12 8h.01" />
                     </svg>
                 </button>
             </div>
