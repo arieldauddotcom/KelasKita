@@ -196,6 +196,8 @@ php artisan test
 - `database/*.sqlite` di-`.gitignore`.
 - Setelah mengubah `resources/views/**`, jalankan `npm run build` agar kelas Tailwind baru ikut ter-compile (Tailwind v4 memindai saat build).
 
-## Lisensi
+## Identitas
 
-MIT.
+- Nama : MOHAMAD NAZRIL R. DAUD
+- NIM : 531424083
+- Kelas : D
