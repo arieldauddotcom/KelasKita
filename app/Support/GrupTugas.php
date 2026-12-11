@@ -9,9 +9,9 @@ use Illuminate\Support\Collection;
 final class GrupTugas
 {
     /**
-     * Label untuk tugas yang deadlinenya sudah lewat.
+     * Label untuk tugas yang deadlinenya sudah lewat, selalu di urutan terakhir.
      */
-    public const TENGGAT_LEWAT = 'Tenggat lewat';
+    public const RIWAYAT = 'Riwayat tugas';
 
     /**
      * Kelompokkan tugas berdasarkan jarak deadline terhadap hari ini.
@@ -27,11 +27,11 @@ final class GrupTugas
         $akhirMinggu = $sekarang->endOfWeek();
 
         return collect([
-            self::TENGGAT_LEWAT => $tugas->filter(fn (Tugas $t): bool => $t->deadline->lt($sekarang)),
             'Hari ini' => $tugas->filter(fn (Tugas $t): bool => $t->deadline->gte($sekarang) && $t->deadline->isSameDay($sekarang)),
             'Besok' => $tugas->filter(fn (Tugas $t): bool => $t->deadline->betweenIncluded($besokAwal, $besokAkhir)),
             'Minggu ini' => $tugas->filter(fn (Tugas $t): bool => $t->deadline->gt($besokAkhir) && $t->deadline->lte($akhirMinggu)),
             'Nanti' => $tugas->filter(fn (Tugas $t): bool => $t->deadline->gt($akhirMinggu)),
+            self::RIWAYAT => $tugas->filter(fn (Tugas $t): bool => $t->deadline->lt($sekarang)),
         ])->map(fn (Collection $daftar): Collection => $daftar->values());
     }
 }

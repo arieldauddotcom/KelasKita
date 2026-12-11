@@ -56,7 +56,10 @@
     @foreach ($grup as $label => $daftar)
         @continue($daftar->isEmpty())
 
-        <section class="mb-7">
+        <section @class([
+            'mb-7',
+            'mt-10 border-t border-slate-200 pt-7' => $label === \App\Support\GrupTugas::RIWAYAT,
+        ])>
             <h2 class="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
                 {{ $label }}
                 <span class="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-medium text-slate-600">

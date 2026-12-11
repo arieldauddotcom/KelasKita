@@ -163,12 +163,12 @@ class PapanJadwalTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertDontSee('Tenggat lewat')
+            ->assertDontSee('Riwayat tugas')
             ->assertDontSee('Tugas Kemarin');
 
         $this->get('/tugas')
             ->assertOk()
-            ->assertSee('Tenggat lewat')
+            ->assertSee('Riwayat tugas')
             ->assertSee('Tugas Kemarin');
     }
 }

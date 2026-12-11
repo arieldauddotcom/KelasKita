@@ -8,13 +8,13 @@ Zona waktu aplikasi: **Asia/Makassar (WITA)**. Semua tanggal dan jam yang ditamp
 
 - **Beranda dua kolom**
   - Jadwal kuliah **besok sampai 7 hari ke depan**, dikelompokkan per tanggal dengan label relatif ("Besok", "Lusa", "3 hari lagi", …). Hari tanpa jadwal tidak ditampilkan.
-  - Daftar tugas di sidebar, dikelompokkan jadi Hari ini, Besok, Minggu ini, dan Nanti. Tugas yang deadlinenya sudah lewat tidak ditampilkan di beranda (lihat di `/tugas`).
+  - Daftar tugas di sidebar, dikelompokkan jadi Hari ini, Besok, Minggu ini, dan Nanti. Tugas yang deadlinenya sudah lewat tidak ditampilkan di beranda (lihat **Riwayat tugas** di `/tugas`).
 - **Jadwal per tanggal, bukan per hari minggu.** Jam kuliah sering bergeser dan metode bisa berubah, jadi setiap entri jadwal menyimpan tanggal, jam mulai/selesai, dan metode:
   - **Tatap muka** → wajib isi ruangan.
   - **Online** → wajib isi tautan (URL) kelas.
   - Kolom catatan opsional untuk info seperti "kelas pengganti" atau "link aktif 10 menit sebelum mulai".
 - **Data master mata kuliah**: kode, nama, dosen, SKS, warna label. Menghapus mata kuliah ikut menghapus jadwal dan tugasnya.
-- **Kelola tugas**: judul, mata kuliah, deskripsi opsional, deadline. Tugas tidak punya status — aplikasi ini untuk kelas bersama, bukan daftar tugas pribadi, jadi penanda "selesai" tidak bermakna. Tugas yang deadlinenya sudah lewat masuk kelompok **Tenggat lewat**, tanpa label perorangan.
+- **Kelola tugas**: judul, mata kuliah, deskripsi opsional, deadline. Tugas tidak punya status — aplikasi ini untuk kelas bersama, bukan daftar tugas pribadi, jadi penanda "selesai" tidak bermakna. Tugas aktif diurutkan per deadline; tugas yang deadlinenya sudah lewat dikumpulkan di section **Riwayat tugas** di bagian bawah `/tugas`.
 - **Filter daftar tugas per mata kuliah** di `/tugas`.
 
 ## Stack

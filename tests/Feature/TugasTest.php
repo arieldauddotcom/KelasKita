@@ -42,12 +42,12 @@ class TugasTest extends TestCase
         $this->get('/tugas')
             ->assertOk()
             ->assertSeeInOrder([
-                'Tenggat lewat',
-                'Tugas Lewat',
                 'Hari ini',
                 'Tugas Sekarang',
                 'Besok',
                 'Tugas Esok',
+                'Riwayat tugas',
+                'Tugas Lewat',
             ]);
     }
 
