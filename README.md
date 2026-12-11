@@ -18,6 +18,36 @@ Zona waktu aplikasi: **Asia/Makassar (WITA)**. Semua tanggal dan jam yang ditamp
 - **Kelola tugas**: judul, mata kuliah, deskripsi opsional, deadline. Tugas tidak punya status — aplikasi ini untuk kelas bersama, bukan daftar tugas pribadi, jadi penanda "selesai" tidak bermakna. Tugas aktif diurutkan per deadline; yang deadlinenya sudah lewat masuk section **Riwayat tugas** di bagian bawah `/tugas`.
 - **Filter tugas per mata kuliah** di `/tugas`, langsung jalan begitu pilihan dropdown berubah (butuh JavaScript; tanpa JS filter tidak diterapkan).
 
+## Cara kerja
+
+1. **Semua data masuk lewat form biasa.** Tidak ada login, jadi setiap request dianggap anonim; pengamanannya hanya CSRF token pada form dan validasi di `app/Http/Requests/*`.
+2. **Jadwal disimpan per tanggal, bukan sebagai jadwal mingguan berulang.** Saat menambah jadwal, tanggal dan jam dicatat apa adanya ke `jadwal_kuliah`. Karena itu kelas pengganti, jam yang bergeser, atau sesi online dadakan cukup ditambah sebagai entri baru — tidak ada template mingguan yang harus disunting.
+3. **Beranda membaca jendela 7 hari.** `PapanJadwalController` mengambil jadwal dengan `whereDate` dari besok sampai 6 hari setelahnya, mengelompokkannya per `tanggal`, mengurutkan tiap hari berdasarkan jam mulai, lalu membuang hari yang kosong. Tugas diambil semua, dikelompokkan `GrupTugas`, dan kelompok **Riwayat tugas** dibuang dari beranda.
+4. **Pengelompokan tugas murni dari deadline**, dibandingkan dengan waktu sekarang: lewat → Riwayat tugas, hari ini, besok, sampai akhir minggu ini, lalu Nanti. Tidak ada status yang perlu diubah manual.
+5. **Zona waktu.** `config/app.php` memakai `Asia/Makassar`, jadi `now()` dan semua tanggal yang diformat (`Tanggal::labelRelatif`, `Tanggal::lengkap`) otomatis WITA. Tanggal dan jam disimpan tanpa konversi zona.
+6. **Dosen per sesi.** Daftar dosen mata kuliah disimpan sebagai array JSON. Tiap entri jadwal menyimpan nama dosen pengampunya sendiri; kalau mata kuliah hanya punya satu dosen, nama itu diisi otomatis oleh controller.
+7. **Normalisasi di controller.** `storeJadwal` mengosongkan `ruangan` untuk kelas online dan mengosongkan `tautan` untuk kelas tatap muka, supaya tidak ada data lokasi yang bertentangan.
+8. **JavaScript hanya untuk kenyamanan.** Toggle ruangan/tautan mengikuti metode, tombol tambah/hapus baris dosen, dan filter yang langsung submit saat dropdown berubah. Semua form tetap bisa dipakai tanpa JS, kecuali filter otomatis tadi.
+9. **Render Blade + Tailwind.** Tidak ada API atau SPA; setiap halaman dirender server-side.
+
+## Cara penggunaan
+
+Contoh alur dari nol sampai papan terisi.
+
+1. **Tambah mata kuliah** — buka `/mata-kuliah` → **+ Tambah mata kuliah**. Isi kode (mis. `IF201`), nama, minimal satu dosen (klik **+ Tambah dosen** kalau team teaching), dan SKS. Simpan.
+2. **Tambah jadwal** — di kartu mata kuliah pada `/mata-kuliah`, isi baris form jadwal:
+   - tanggal kuliah (default besok),
+   - jam mulai dan selesai,
+   - metode: **Tatap muka** (isi ruangan) atau **Online** (isi tautan kelas),
+   - dosen, hanya muncul kalau mata kuliah punya lebih dari satu dosen,
+   - catatan bila perlu (mis. "kelas pengganti"),
+
+   lalu klik **+ Jadwal**. Entri langsung tampil di bawah mata kuliah dan di beranda kalau tanggalnya masuk 7 hari ke depan.
+3. **Tambah tugas** — buka `/tugas` → **+ Tambah tugas**. Pilih mata kuliah, isi judul, deadline (WITA), deskripsi opsional. Tugas tanpa deskripsi tetap sah.
+4. **Baca beranda** — `/` menampilkan jadwal per hari (Besok, Lusa, …) beserta metode, ruangan/tautan, dosen, dan catatan; sidebar kanan menampilkan tugas terdekat. Tugas yang deadlinenya sudah lewat tidak muncul di sini.
+5. **Pantau semua tugas** — `/tugas` menampilkan seluruh tugas: Hari ini, Besok, Minggu ini, Nanti, dan **Riwayat tugas** (deadline sudah lewat) di bagian paling bawah. Pilih mata kuliah di dropdown untuk menyaring; daftar langsung berubah tanpa tombol terapkan, dan tautan **Reset filter** mengembalikannya.
+6. **Perbaiki data** — tombol **Ubah** tersedia di tiap tugas dan mata kuliah. Jadwal dihapus lewat tombol **Hapus** pada baris jadwal; menghapus mata kuliah sekaligus menghapus semua jadwal dan tugasnya, jadi pastikan itu memang yang diinginkan.
+
 ## Stack
 
 - Laravel 13.46 (PHP 8.3+), Blade, Tailwind CSS v4 + Vite
