@@ -9,14 +9,14 @@ Zona waktu aplikasi: **Asia/Makassar (WITA)**. Semua tanggal dan jam yang ditamp
 - **Beranda dua kolom**
   - Jadwal kuliah **besok sampai 7 hari ke depan**, dikelompokkan per tanggal dengan label relatif ("Besok", "Lusa", "3 hari lagi", …). Hari tanpa jadwal tidak ditampilkan.
   - Daftar tugas di sidebar, dikelompokkan jadi Hari ini, Besok, Minggu ini, dan Nanti. Tugas yang deadlinenya sudah lewat tidak ditampilkan di beranda (lihat **Riwayat tugas** di `/tugas`).
-- **Jadwal per tanggal, bukan per hari minggu.** Jam kuliah sering bergeser dan metode bisa berubah, jadi setiap entri jadwal menyimpan tanggal, jam mulai/selesai, dan metode:
+- **Jadwal per tanggal, bukan per hari minggu.** Jam kuliah sering bergeser dan metode bisa berubah, jadi setiap entri jadwal menyimpan tanggal, jam mulai/selesai, metode, dan dosen pengampu sesi itu:
   - **Tatap muka** → wajib isi ruangan.
   - **Online** → wajib isi tautan (URL) kelas.
-  - Kolom catatan opsional untuk info seperti "kelas pengganti" atau "link aktif 10 menit sebelum mulai".
-  - Kalau mata kuliah punya lebih dari satu dosen, form jadwal menampilkan pilihan dosen pengampu untuk sesi itu; kalau hanya satu, dosen terisi otomatis.
+  - Catatan opsional untuk info seperti "kelas pengganti" atau "link aktif 10 menit sebelum mulai".
+  - Kalau mata kuliah punya lebih dari satu dosen, form jadwal menampilkan pilihan dosen pengampu; kalau hanya satu, dosen terisi otomatis.
 - **Data master mata kuliah**: kode, nama, dosen (wajib, bisa lebih dari satu untuk team teaching), SKS. Menghapus mata kuliah ikut menghapus jadwal dan tugasnya.
-- **Kelola tugas**: judul, mata kuliah, deskripsi opsional, deadline. Tugas tidak punya status — aplikasi ini untuk kelas bersama, bukan daftar tugas pribadi, jadi penanda "selesai" tidak bermakna. Tugas aktif diurutkan per deadline; tugas yang deadlinenya sudah lewat dikumpulkan di section **Riwayat tugas** di bagian bawah `/tugas`.
-- **Filter daftar tugas per mata kuliah** di `/tugas`.
+- **Kelola tugas**: judul, mata kuliah, deskripsi opsional, deadline. Tugas tidak punya status — aplikasi ini untuk kelas bersama, bukan daftar tugas pribadi, jadi penanda "selesai" tidak bermakna. Tugas aktif diurutkan per deadline; yang deadlinenya sudah lewat masuk section **Riwayat tugas** di bagian bawah `/tugas`.
+- **Filter tugas per mata kuliah** di `/tugas`, langsung jalan begitu pilihan dropdown berubah (butuh JavaScript; tanpa JS filter tidak diterapkan).
 
 ## Stack
 
@@ -50,7 +50,7 @@ php artisan serve
 
 Buka `http://localhost:8000`.
 
-> Data demo di `database/seeders/DemoDataSeeder.php` memakai tanggal relatif terhadap hari ini, jadi jadwal dan tugasnya selalu terlihat "dekat".
+> Data demo di `database/seeders/DemoDataSeeder.php` memakai tanggal relatif terhadap hari ini, jadi jadwal dan tugasnya selalu terlihat "dekat". IF305 sengaja dibuat team teaching (dua dosen) sebagai contoh pemilihan dosen per sesi.
 
 ## Halaman
 
@@ -60,21 +60,29 @@ Buka `http://localhost:8000`.
 | `/tugas` | Semua tugas, filter per mata kuliah |
 | `/tugas/create`, `/tugas/{id}/edit` | Form tambah/ubah tugas |
 | `/mata-kuliah` | Daftar mata kuliah + jadwal per tanggal, form tambah jadwal inline |
-| `/mata-kuliah/create`, `/mata-kuliah/{id}/edit` | Form tambah/ubah mata kuliah |
+| `/mata-kuliah/create`, `/mata-kuliah/{id}/edit` | Form tambah/ubah mata kuliah (dosen bisa lebih dari satu baris) |
 
 ## Struktur penting
 
 ```
 app/Enums/MetodeKuliah.php          TatapMuka / Online + label & warna badge
 app/Http/Controllers/               PapanJadwalController, TugasController, MataKuliahController
-app/Http/Requests/                  JadwalKuliahRequest, StoreTugasRequest, …
+app/Http/Requests/                  MataKuliahRequest, JadwalKuliahRequest, StoreTugasRequest
 app/Models/                         MataKuliah, JadwalKuliah, Tugas
 app/Support/Tanggal.php             Label tanggal relatif & format panjang (WITA)
 app/Support/GrupTugas.php           Pengelompokan tugas berdasarkan deadline
 database/seeders/DemoDataSeeder.php Data demo
 ```
 
-Tabel: `mata_kuliah` → `jadwal_kuliah` (1:N) dan `tugas` (1:N), keduanya `cascadeOnDelete`.
+## Skema data
+
+| Tabel | Kolom penting |
+| --- | --- |
+| `mata_kuliah` | `kode` (unik), `nama`, `dosen` (JSON array nama), `sks`, `warna` (default `#6366f1`) |
+| `jadwal_kuliah` | `mata_kuliah_id`, `tanggal`, `jam_mulai`, `jam_selesai`, `metode`, `dosen` (nullable), `ruangan`, `tautan`, `catatan` |
+| `tugas` | `mata_kuliah_id`, `judul`, `deskripsi`, `deadline` |
+
+`mata_kuliah` → `jadwal_kuliah` (1:N) dan `tugas` (1:N), keduanya `cascadeOnDelete`. Dosen disimpan sebagai array di mata kuliah dan sebagai nama tunggal di tiap sesi jadwal, sehingga menghapus satu dosen dari mata kuliah tidak merusak jadwal lama.
 
 ## Tes
 
@@ -82,7 +90,7 @@ Tabel: `mata_kuliah` → `jadwal_kuliah` (1:N) dan `tugas` (1:N), keduanya `casc
 php artisan test
 ```
 
-Mencakup pengelompokan tanggal di beranda, urutan jam, tampilan online vs tatap muka, validasi jadwal dan tugas, filter mata kuliah, serta penghapusan berantai.
+32 tes mencakup pengelompokan tanggal di beranda, urutan jam, tampilan online vs tatap muka, dosen wajib & team teaching, validasi jadwal dan tugas, filter mata kuliah, serta penghapusan berantai.
 
 ## Catatan
 
