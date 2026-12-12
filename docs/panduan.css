@@ -1,0 +1,317 @@
+@page {
+  size: A4;
+  margin: 20mm 17mm 18mm 17mm;
+}
+
+html {
+  font-size: 10.5pt;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1f2937;
+  line-height: 1.55;
+  margin: 0;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Sampul ---------- */
+
+.cover {
+  page-break-after: always;
+  padding: 44mm 24mm 22mm 24mm;
+  margin: -20mm -17mm -18mm -17mm;
+  background: linear-gradient(155deg, #eef2ff 0%, #f8fafc 55%, #eef2ff 100%);
+  border-bottom: 5px solid #6366f1;
+  min-height: 297mm;
+  box-sizing: border-box;
+}
+
+.cover-kicker {
+  margin: 0 0 10mm 0;
+  font-size: 9pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6366f1;
+  font-weight: 700;
+}
+
+.cover-title {
+  font-size: 46pt;
+  line-height: 1;
+  font-weight: 800;
+  margin: 0 0 7mm 0;
+  color: #312e81;
+  letter-spacing: -0.02em;
+}
+
+.cover-sub {
+  font-size: 13pt;
+  line-height: 1.5;
+  color: #374151;
+  margin: 0 0 14mm 0;
+  max-width: 120mm;
+}
+
+.cover-demo {
+  display: inline-block;
+  margin: 0 0 16mm 0;
+  padding: 3mm 6mm;
+  background: #312e81;
+  color: #ffffff;
+  border-radius: 4px;
+  font-size: 10.5pt;
+}
+
+.cover-demo strong {
+  color: #ffffff;
+}
+
+.cover-meta {
+  border-top: 1px solid #c7d2fe;
+  padding-top: 5mm;
+  color: #4b5563;
+  font-size: 9.5pt;
+}
+
+.cover-meta p {
+  margin: 0 0 1mm 0;
+}
+
+.cover-identitas {
+  margin: 40mm 0 0 0;
+  padding: 5mm 6mm;
+  border: 1px solid #e5e7eb;
+  border-left: 3px solid #6366f1;
+  background: #ffffff;
+  font-size: 9.5pt;
+}
+
+.cover-identitas p {
+  margin: 0 0 1mm 0;
+}
+
+.cover-identitas .ci-label {
+  margin-bottom: 2mm;
+  font-size: 8pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6366f1;
+  font-weight: 700;
+}
+
+/* ---------- Daftar isi ---------- */
+
+#TOC {
+  page-break-after: always;
+  padding: 0;
+}
+
+#TOC::before {
+  content: "Daftar isi";
+  display: block;
+  font-size: 15pt;
+  font-weight: 700;
+  color: #312e81;
+  margin-bottom: 4mm;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 2mm;
+}
+
+#TOC ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#TOC > ul > li {
+  margin: 0 0 1.8mm 0;
+  padding-bottom: 0.6mm;
+  font-weight: 600;
+  font-size: 10.5pt;
+  border-bottom: 1px dotted #e5e7eb;
+}
+
+#TOC > ul > li > ul {
+  margin: 1mm 0 1.4mm 0;
+  padding-left: 5mm;
+}
+
+#TOC > ul > li > ul > li {
+  font-weight: 400;
+  font-size: 9.5pt;
+  color: #4b5563;
+  margin: 0 0 0.8mm 0;
+}
+
+#TOC a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#TOC .toc-pg {
+  float: right;
+  font-weight: 400;
+  font-size: 9pt;
+  color: #6b7280;
+}
+
+/* ---------- Judul bagian ---------- */
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.25;
+  page-break-after: avoid;
+}
+
+h1 {
+  page-break-before: always;
+  font-size: 19pt;
+  color: #312e81;
+  margin: 0 0 6mm 0;
+  padding-bottom: 2mm;
+  border-bottom: 2px solid #6366f1;
+}
+
+h2 {
+  font-size: 12.5pt;
+  color: #312e81;
+  margin: 7mm 0 2mm 0;
+}
+
+h3 {
+  font-size: 11pt;
+  color: #4338ca;
+  margin: 5mm 0 1.5mm 0;
+}
+
+p {
+  margin: 0 0 3mm 0;
+}
+
+strong {
+  color: #111827;
+}
+
+a {
+  color: #4338ca;
+  text-decoration: none;
+}
+
+/* ---------- Daftar ---------- */
+
+ul, ol {
+  margin: 0 0 3mm 0;
+  padding-left: 6mm;
+}
+
+li {
+  margin: 0 0 1.2mm 0;
+}
+
+li > ul, li > ol {
+  margin-top: 1.2mm;
+}
+
+/* ---------- Kutipan ---------- */
+
+blockquote {
+  margin: 0 0 4mm 0;
+  padding: 3mm 5mm;
+  background: #f5f3ff;
+  border-left: 3px solid #6366f1;
+  color: #312e81;
+  page-break-inside: avoid;
+}
+
+blockquote p {
+  margin: 0 0 1.5mm 0;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Tabel ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 4mm 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+thead th {
+  background: #eef2ff;
+  color: #312e81;
+  text-align: left;
+  font-weight: 600;
+  padding: 2mm 3mm;
+  border-bottom: 1.5px solid #a5b4fc;
+}
+
+tbody td {
+  padding: 2mm 3mm;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) td {
+  background: #fbfbfd;
+}
+
+/* ---------- Kode ---------- */
+
+code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 8.8pt;
+  background: #f3f4f6;
+  padding: 0.4mm 1.2mm;
+  border-radius: 2px;
+  color: #3730a3;
+}
+
+pre {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-left: 3px solid #6366f1;
+  border-radius: 3px;
+  padding: 3mm 4mm;
+  margin: 0 0 4mm 0;
+  white-space: pre-wrap;
+  page-break-inside: avoid;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: #1f2937;
+  font-size: 8.6pt;
+  line-height: 1.45;
+}
+
+/* ---------- Gambar ---------- */
+
+figure {
+  margin: 0 0 6mm 0;
+  page-break-inside: avoid;
+}
+
+figure img,
+p img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+
+figcaption {
+  margin-top: 2mm;
+  font-size: 8.8pt;
+  color: #6b7280;
+  font-style: italic;
+  text-align: center;
+}

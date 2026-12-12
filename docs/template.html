@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>$title$</title>
+$for(css)$
+<link rel="stylesheet" href="$css$">
+$endfor$
+</head>
+<body>
+
+<div class="cover">
+  <p class="cover-kicker">Panduan Penggunaan &amp; Alur Kerja</p>
+  <div class="cover-title">KelasKita</div>
+  <p class="cover-sub">Papan jadwal kuliah dan daftar tugas berdeadline untuk satu angkatan &mdash; tanpa login, tanpa akun.</p>
+  <p class="cover-demo">Demo live: <strong>kelaskita.arieldaud.com</strong></p>
+  <div class="cover-meta">
+    <p>Laravel 13 &middot; Blade &middot; Tailwind CSS v4</p>
+    <p>Zona waktu aplikasi: Asia/Makassar (WITA)</p>
+    <p>Desember 2026</p>
+  </div>
+  <div class="cover-identitas">
+    <p class="ci-label">Identitas penyusun</p>
+    <p>Nama: MOHAMAD NAZRIL R. DAUD</p>
+    <p>NIM: 531424083</p>
+    <p>Kelas: D</p>
+  </div>
+</div>
+
+$if(toc)$
+<nav id="TOC" role="doc-toc">
+$table-of-contents$
+</nav>
+$endif$
+
+$body$
+
+</body>
+</html>
