@@ -4,6 +4,8 @@ Papan informasi kelas untuk satu angkatan: **jadwal kuliah** beberapa hari ke de
 
 Zona waktu aplikasi: **Asia/Makassar (WITA)**. Semua tanggal dan jam yang ditampilkan memakai WITA, tidak mengikuti zona waktu perangkat.
 
+**Demo live:** <https://kelaskita.arieldaud.com> — aplikasi yang sudah berjalan di homeserver, bisa langsung dipakai tanpa memasang apa pun.
+
 ## Latar belakang
 
 Informasi kelas biasanya tersebar: jadwal di grup chat, perubahan jam atau ruangan di pesan yang tenggelam, tugas di caption unggahan, dan pengingat deadline di kepala masing-masing. Akibatnya satu orang telat tahu kelas dipindah, yang lain lupa tenggat, dan tidak ada satu tempat yang bisa dicek bersama.
