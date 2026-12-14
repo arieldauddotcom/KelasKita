@@ -4,7 +4,8 @@ Papan informasi kelas untuk satu angkatan: **jadwal kuliah** beberapa hari ke de
 
 Zona waktu aplikasi: **Asia/Makassar (WITA)**. Semua tanggal dan jam yang ditampilkan memakai WITA, tidak mengikuti zona waktu perangkat.
 
-**Demo live:** <https://kelaskita.arieldaud.com> — aplikasi yang sudah berjalan di homeserver, bisa langsung dipakai tanpa memasang apa pun.
+**Demo live:** <https://kelaskita.arieldaud.com> — aplikasi yang sudah berjalan di homeserver pribadi, bisa langsung dipakai tanpa memasang apa pun.
+**Demo live (Backup):** <https://kelaskita.infinityfree.me/> — terpasang di infinityfree
 
 ## Latar belakang
 
